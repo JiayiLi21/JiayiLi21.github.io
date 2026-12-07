@@ -33,7 +33,8 @@
       }
       this.observer.observe(this);
       document.addEventListener('visibilitychange',this.visible);
-      this.render(1);
+      this.render(this.progress ?? 0);
+      this.stop();
     }
     disconnectedCallback() {
       this.stop();this.observer?.disconnect();

@@ -1,0 +1,25 @@
+#fig5a .paper-window{position:relative}
+#fig5a .point-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.point-pin,.point-barpin{opacity:0;transition:opacity .28s}
+.point-reader{border-top:1px solid #d7d1df;min-width:0;padding:.75rem 0 .15rem;color:#393343}
+.point-reader h4,.point-reader h5{margin:.1rem 0 .65rem;font-family:inherit;line-height:1.3}
+.point-reader h4{font-size:1.15rem}.point-reader h5{font-size:.91rem}
+.point-selects:not([hidden]),.point-control:not([hidden]){display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:0 0 .8rem}
+.point-selects label{font-size:.78rem;color:#635c6c;display:grid;gap:.15rem}
+.point-selects select,.point-control button{font:inherit;color:#4b4161;background:white;border:1px solid #bcb3c7;border-radius:.25rem;padding:.27rem .45rem}
+.point-control button{cursor:pointer;font-size:.86rem}
+.point-control input{min-width:4rem;max-width:13rem;flex:1;accent-color:#726489}
+.point-control output{font-size:.77rem;min-width:5rem;color:#635c6c}
+.point-lane{display:grid;grid-template-columns:4.75rem minmax(3rem,1fr) 3rem;align-items:center;gap:.5rem;font-size:.82rem;line-height:1.48}
+.point-lane output{text-align:right;font-variant-numeric:tabular-nums}
+.point-axis{height:4px;background:#f1f0f2}.point-axis i{display:block;height:4px;background:#aca5b7;transition:width .25s}
+.point-selected .point-axis i{background:#4f8188}.point-selected{font-weight:650;color:#356570}
+.point-reader p{font-size:.88rem;line-height:1.44;margin:.65rem 0 0}.point-reader .point-origin{font-size:.77rem;color:#696370}
+@media(prefers-reduced-motion:reduce){.point-axis i,.point-pin,.point-barpin{transition:none}}
+
+.control-motivation{margin-top:1.7rem;padding-top:1.3rem;border-top:1px solid #d9d3df;display:grid;grid-template-columns:minmax(150px,.65fr) minmax(0,1.35fr);gap:clamp(1rem,3vw,2.5rem);align-items:center}
+.control-motivation figure{margin:0}.control-motivation svg{display:block;width:min(100%,24rem);height:auto}
+.control-motivation figcaption{font-size:.79rem;color:#706776;margin:.4rem 0 0}.control-motivation h3{font-size:1.12rem;line-height:1.3;margin:0 0 .45rem}
+.control-motivation p,.control-motivation dd{font-size:.91rem;line-height:1.47;color:#4e4757;margin:.15rem 0 .65rem}
+.control-motivation dl{margin:.8rem 0}.control-motivation dt{font-size:.9rem;font-weight:650;color:#383440}.control-motivation dt:nth-of-type(2){color:#3d7177}
+.control-motivation div>a{font-size:.86rem}@media(max-width:670px){.control-motivation{grid-template-columns:1fr}.control-motivation svg{max-width:18rem}}

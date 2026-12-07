@@ -1,0 +1,19 @@
+#fig3a .paper-window img{aspect-ratio:auto 2120/675}
+#fig3a .paper-window .overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#fig3a .paper-window.has-reweighting{cursor:crosshair}
+.reweighting-inspector{align-self:start;border-left:2px solid #c4b9d3;color:#403949;font-variant-numeric:tabular-nums}
+.reweighting-inspector h4{font:600 1rem/1.3 var(--sans,Arial,sans-serif);margin:0 0 .8rem;color:#383144}
+.reweighting-inspector .rw-controls:not([hidden]){display:grid;grid-template-columns:max-content 1fr;gap:.3rem .6rem;align-items:center}
+.rw-controls label{font-size:.83rem}.rw-controls label output{font-weight:650}.rw-controls input{width:100%;min-width:0;accent-color:#806a96}
+.rw-transport{grid-column:1/-1;display:flex;gap:.55rem;align-items:center;margin:.25rem 0}
+.rw-transport button{font-family:inherit;font-size:.78rem;min-height:28px;padding:.12rem .6rem;background:white;border:1px solid #cfc4d7;color:#655176;border-radius:4px}
+.rw-label{margin:.7rem 0 .3rem;font-size:.81rem;font-weight:600}.rw-label span{font-weight:400;color:#6e6773}
+.rw-base{display:grid;align-items:center;grid-template-columns:1em 1fr 3.4em;gap:.65rem;min-height:1.4rem;font-size:.82rem}
+.rw-base b{font:600 .88rem/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;text-align:center;color:#554e60}
+.rw-base output{text-align:right}.rw-track{position:relative;display:block;height:1px;background:#dfdbe3}
+.rw-track:before{content:"";position:absolute;top:-.48rem;height:1rem;left:50%;border-left:1px solid #bab0c2}
+.rw-track i{position:absolute;top:-.2rem;height:.41rem;min-width:0;background:#9986ac}.rw-track i.gain{background:#529298}
+.rw-magnitude{display:flex;gap:.5rem;align-items:center;border-top:1px solid #e1dce5;margin:.5rem 0 .25rem;padding-top:.48rem;font-size:.88rem}
+.rw-magnitude small{margin-left:auto;color:#746a7d;font-weight:400;font-size:.8rem}.rw-magnitude strong{font-weight:650}.rw-swatch{display:inline-block;width:.82rem;height:.82rem;border:1px solid #aba2b5;border-radius:2px;background:#7a5f98}
+.rw-why{font-size:.8rem;line-height:1.4;margin:.4rem 0 0;color:#665d70}.rw-why a{white-space:nowrap}
+@media(max-width:1000px){.reweighting-inspector{max-width:34rem}}

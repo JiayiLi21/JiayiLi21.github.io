@@ -59,3 +59,21 @@
 .front figcaption{display:block}.front figcaption>span:first-child{display:block;color:#575064;font-weight:560}.hero-reading{display:block;margin-top:.25rem;max-width:80ch;color:#665e70}
 .hero-controls label{margin-left:.5rem;color:#655b6c;font-size:.83rem}.hero-controls output{display:inline-block;min-width:1.8rem;font-variant-numeric:tabular-nums}.hero-controls input{width:clamp(120px,26vw,295px);accent-color:var(--purple)}
 @supports (grid-template-rows:subgrid){@media(min-width:581px){.method-column{display:grid;grid-template-rows:subgrid;grid-row:span 6;align-items:start}.method-column .method-pair,.method-column .method-seqs{align-self:center}}}
+.hero-ink .sample-change{fill:#287e87}
+
+.training-histories{margin:1.3rem 0 .85rem;padding:.85rem 0 0;border-top:1px solid #e4e0e9}
+.training-histories h5{font:600 1rem/1.35 var(--sans,Arial,sans-serif);color:#393144;margin:0 0 .38rem}
+.training-histories p{margin:.3rem 0 .65rem}
+.history-key,.history-row,.ratio-directions{display:grid;grid-template-columns:4.3rem 1fr minmax(9rem,1.5fr);align-items:center;gap:.35rem}
+.history-key{font-size:.76rem;color:#69616f;margin:.75rem 0 .3rem}
+.history-row{min-height:2rem;font-variant-numeric:tabular-nums}
+.history-row .clean-token,.history-row .noisy-token{width:1.45rem;text-align:center;font:600 .96rem/1.5 monospace;color:#524365;background:#f1edf4;border-radius:3px}
+.history-row .noisy-token{background:#f3f2f4;color:#534e58}
+.history-ratio{display:flex;gap:.6rem;align-items:center}.history-ratio output{width:3.2em;font-size:.9rem;color:#3c3544;white-space:nowrap}
+.ratio-strip{position:relative;display:block;height:1px;background:#d9d4dc;flex:1}
+.neutral-rule{position:absolute;width:1px;background:#a49da9;height:.62rem;left:50%;top:-.31rem}
+.ratio-point{position:absolute;left:83.333%;width:.51rem;height:.51rem;border-radius:50%;background:#75628e;transform:translate(-50%,-50%)}
+.history-row[data-origin=C] .ratio-point{left:16.667%;background:#617b80}
+.ratio-directions{display:flex;justify-content:space-between;width:calc((100% - 5rem) * .6 - 3.5em);margin:.22rem 3.5em .45rem auto;font-size:.72rem;line-height:1.05;color:#69616f}
+.training-histories p[data-history-caption]{font-size:.84rem;line-height:1.4;color:#635b6b;margin-top:.7rem}
+@media(max-width:460px){.history-key,.history-row{grid-template-columns:3.4rem 1fr minmax(8.4rem,1.55fr)}}

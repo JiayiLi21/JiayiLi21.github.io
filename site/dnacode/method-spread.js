@@ -19,9 +19,34 @@
   const reverseSteps = trace.length - 1;
   let timer;
 
+  // Two clean histories conditioned on exactly the same observed C. Distance
+  // along the guide is u/(1+u); the printed number is the actual Eq. 3 ratio.
+  function showTrainingTargets(redraw) {
+    const other = redraw / 4;
+    const same = 1 - 3 * other;
+    for (const row of root.querySelectorAll('.history-row')) {
+      const originalWasT = row.dataset.origin === 'T';
+      const possible = !originalWasT || other > 0;
+      const ratio = originalWasT ? same / other : other / same;
+      const mark = row.querySelector('.ratio-point');
+      mark.hidden = !possible;
+      if (possible) {
+        const fraction = originalWasT ? same / (same + other) : other / (same + other);
+        mark.style.left = (100 * fraction) + '%';
+      }
+      row.querySelector('output').textContent = !possible ? '—' : (
+        ratio >= 10 ? ratio.toFixed(0) : ratio >= 1 ? ratio.toFixed(1) : ratio.toFixed(2)
+      );
+    }
+    const note = root.querySelector('[data-history-caption]');
+    note.textContent = redraw === 0 ? 'At zero noise, an original T cannot give this noisy C.' :
+      redraw === 1 ? 'At uniform redraw, both targets equal one. The original letter gives no preference.' :
+      'Compare two outcomes of the noise process: a ratio above one favors T, and a ratio below one favors C.';
+  }
   function render() {
     const k = Number(slider.value);
     const progress = k / reverseSteps;
+    showTrainingTargets(progress);
     Array.from(noisy.children).forEach((base,i) => {
       const drawn = progress >= threshold[i];
       base.textContent = drawn ? redraw[i] : original[i];

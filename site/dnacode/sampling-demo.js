@@ -1,127 +1,90 @@
-/* Fixed excerpt of the Figure 3 replay (all_128_fields.json). Step labels use
-   the reverse-step convention in the paper; displayed positions are 1-based.
-   Weights were normalized across bases after computing the field. The next
-   strand was read from the following stored state, not inferred from a weight. */
+/* A playback of a fixed paper example. The marker's path links saved field
+   values; intermediate screen coordinates are graphical, not model scores. */
 (() => {
   if (customElements.get('dnacode-sampling')) return;
-  const records = {
-    target: [21.18, 6.90, 34.98, 36.94],
-    panel:  [27.40, 8.50, 22.62, 41.47],
-    guided: [ 5.79, 2.18, 76.57, 15.46]
-  };
-  const bases = ['A','C','G','T'];
-  const before = 'TTTAAGATG';
-  const after = 'TTTAGGATG';
-  const labels = { target:'CD14 target', panel:'Other cells', guided:'Guided' };
-  const captions = {
-    target:'The model reads this strand in the CD14 target context.',
-    panel:'Across the six other contexts, G receives less relative support.',
-    guided:'The comparison gives G more weight for the upcoming draw.',
-    draw:'In this recorded draw, A changed to G. The other 511 positions kept their bases.'
-  };
-
-  class SamplingDemo extends HTMLElement {
+  const phaseAt = p => p < .26 ? 0 : p < .74 ? 1 : p < .84 ? 2 : 3;
+  const phases = ['Same strand, two readings','Compare support','Before the draw','Recorded draw'];
+  const sentences = [
+    'The strand stays fixed. At this position T leads in the CD14 target and in the mean of the six other cell types.',
+    'Both contexts support T. G draws more support in the target than in the reference. The moving marks connect the original readings to the comparison.',
+    'After comparison G has the largest share of the substitution weights. The sequence at the top still has A at this position.',
+    'The next recorded draw has G at this position. The other 511 positions keep their bases.'
+  ];
+  const limit = (value,min=0,max=1) => Math.min(max,Math.max(min,value));
+  class RecordedSampling extends HTMLElement {
     connectedCallback() {
-      if (!this.initialized) {
-        this.initialized = true;
-        this.innerHTML = `
-          <div class="sd-figure">
-            <div class="sd-top">
-              <div class="sd-context" role="group" aria-label="Read the same strand in a different condition">
-                <button type="button" data-mode="target">CD14 target</button>
-                <button type="button" data-mode="panel">Other cells</button>
-                <button type="button" data-mode="guided">Guided</button>
-              </div>
-              <span class="sd-step" data-step></span>
-            </div>
-            <div class="sd-views">
-              <div class="sd-strand">
-                <h4 data-strand-title>Current strand</h4>
-                <div class="sd-letters"></div>
-                <div class="sd-axis" aria-hidden="true"><span>109</span><span>113</span><span>117</span></div>
-                <div class="sd-locus" aria-hidden="true"><span></span></div>
-                <div class="sd-range"><span>1</span><span>512 bases</span></div>
-              </div>
-              <div class="sd-field">
-                <h4 data-field-title>Model preference at site 113</h4>
-                <div class="sd-bars" role="img"></div>
-                <div class="sd-key"><span data-key></span><span data-reference><i></i>CD14 target</span></div>
-              </div>
-            </div>
-            <div class="sd-bottom">
-              <p data-caption role="status" aria-live="polite" aria-atomic="true"></p>
-              <button type="button" class="sd-draw"></button>
-            </div>
-          </div>`;
-        this.buttons = Array.from(this.querySelectorAll('[data-mode]'));
-        this.buttons.forEach(button => button.addEventListener('click', () => this.showReading(button.dataset.mode)));
-        this.bars = this.querySelector('.sd-bars');
-        this.bars.innerHTML = bases.map((base,index) => `<div class="sd-bar" aria-hidden="true">
-          <span class="sd-base">${base}</span><span class="sd-track"><span class="sd-fill"></span>
-          <span class="sd-tick" style="left:${records.target[index]}%"></span></span><span class="sd-value"></span></div>`).join('');
-        this.drawButton = this.querySelector('.sd-draw');
-        this.drawButton.addEventListener('click',() => {
-          if (this.phase === 'after') {
-            this.showReading('target');
-            return;
-          }
-          if (this.phase !== 'drawing') this.revealDraw();
+      if (!this.ready) {
+        this.ready = true;
+        this.play = this.querySelector('[data-film-play]');
+        this.range = this.querySelector('input[type="range"]');
+        this.readout = this.querySelector('[data-phase-text]');
+        this.outcome = this.querySelector('[data-sampled-letter]');
+        this.notes = this.querySelector('.rr-caption p');
+        this.outcomeStatus=this.querySelector('[data-outcome-status]');
+        this.runners = Array.from(this.querySelectorAll('.rr-path-group'), group => {
+          const path=group.querySelector('.rr-guide-trail');
+          return {group,path,marker:group.querySelector('[data-moving-base]'),length:path.getTotalLength()};
         });
-        this.onHash = () => {
-          if (location.hash === '#slide-6') this.showReading('target');
-          if (location.hash === '#slide-7') this.showReading('guided');
-        };
+        this.play.addEventListener('click',()=>this.toggle());
+        this.range.addEventListener('input',()=>{this.stop();this.render(+this.range.value/1000);});
+        this.observer=new IntersectionObserver(entries=>{if(!entries[0].isIntersecting)this.stop();});
+        this.visible=()=>{if(document.hidden)this.stop();};
+        this.querySelector('.rr-transport').hidden=false;
       }
-      this.showReading(location.hash === '#slide-7' ? 'guided' : 'target');
-      window.addEventListener('hashchange', this.onHash);
+      this.observer.observe(this);
+      document.addEventListener('visibilitychange',this.visible);
+      this.render(1);
     }
     disconnectedCallback() {
-      clearTimeout(this.timer);
-      window.removeEventListener('hashchange', this.onHash);
+      this.stop();this.observer?.disconnect();
+      document.removeEventListener('visibilitychange',this.visible);
     }
-    showReading(mode) {
-      clearTimeout(this.timer);
-      this.phase = 'before';
-      this.mode = mode;
-      this.render();
+    stop() {
+      cancelAnimationFrame(this.request);this.request=0;
+      if(!this.play)return;
+      this.play.innerHTML=this.progress>=1?'<span aria-hidden="true">▶</span> Replay':'<span aria-hidden="true">▶</span> Play';
+      this.play.setAttribute('aria-pressed','false');
+      this.play.setAttribute('aria-label','Play the recorded contextual decoding update');
     }
-    revealDraw() {
-      this.mode = 'guided';
-      this.phase = 'drawing';
-      this.render();
-      const finish = () => {
-        this.phase = 'after';
-        this.render();
+    toggle() {
+      if(this.request){this.stop();return;}
+      if(this.progress>=1)this.render(0);
+      this.play.innerHTML='<span aria-hidden="true">Ⅱ</span> Pause';
+      this.play.setAttribute('aria-pressed','true');
+      this.play.setAttribute('aria-label','Pause the recorded contextual decoding update');
+      const started=performance.now(), at=this.progress, duration=10800;
+      const tick=now=>{
+        this.render(limit(at+(now-started)/duration));
+        if(this.progress>=1)this.stop();
+        else this.request=requestAnimationFrame(tick);
       };
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) finish();
-      else this.timer = window.setTimeout(finish, 540);
+      this.request=requestAnimationFrame(tick);
     }
-    render() {
-      const sampled = this.phase === 'after';
-      const mode = this.mode;
-      this.dataset.reading = mode;
-      this.dataset.phase = this.phase;
-      this.buttons.forEach(button => button.setAttribute('aria-pressed',String(button.dataset.mode === mode)));
-      this.querySelector('[data-step]').textContent = sampled ? 'Reverse step 96 → 97' : 'Reverse step 96';
-      this.querySelector('[data-strand-title]').textContent = sampled ? 'Strand after the draw' : 'Current strand';
-      this.querySelector('[data-field-title]').textContent = sampled ? 'Step 96 weights at site 113' : 'Model preference at site 113';
-      const sequence = sampled ? after : before;
-      const letters = this.querySelector('.sd-letters');
-      letters.setAttribute('role','img');
-      letters.setAttribute('aria-label',`Positions 109 to 117, ${sequence}. Site 113 is ${sequence[4]}.`);
-      letters.innerHTML = [...sequence].map((base,index) => `<span aria-hidden="true"${index === 4 ? ' class="sd-site"' : ''}>${base}</span>`).join('');
-      this.querySelector('[data-key]').textContent = { target:'CD14 target', panel:'Six-cell mean', guided:'Guided weight' }[mode];
-      this.querySelector('[data-reference]').hidden = mode === 'target';
-      const weights = records[mode];
-      Array.from(this.bars.children).forEach((row,index) => {
-        row.querySelector('.sd-fill').style.width = `${weights[index]}%`;
-        row.querySelector('.sd-value').textContent = `${weights[index].toFixed(1)}%`;
-      });
-      this.bars.setAttribute('aria-label', `${labels[mode]}, normalized model weights at site 113 in the current strand of step 96: ${weights.map((v,i)=>bases[i]+' '+v.toFixed(1)+' percent').join(', ')}.`);
-      this.querySelector('[data-caption]').textContent = sampled ? captions.draw : captions[mode];
-      this.drawButton.textContent = sampled ? 'Start again' : 'Show next draw';
-      this.drawButton.setAttribute('aria-disabled',String(this.phase === 'drawing'));
+    beginComparison() {this.stop();this.render(0);}
+    render(p) {
+      const phase=phaseAt(p), was=this.dataset.phase;
+      this.progress=p;
+      this.range.value=Math.round(1000*p);
+      this.dataset.phase=phase===3?'after':'before';
+      this.dataset.scene=String(phase);
+      this.readout.textContent=phases[phase];
+      this.range.setAttribute('aria-valuetext',phases[phase]);
+      if(this.notes.textContent!==sentences[phase])this.notes.textContent=sentences[phase];
+      const blend=limit((p-.26)/.48);
+      const alpha=blend*blend*(3-2*blend);
+      for(const {path,marker,length} of this.runners) {
+        path.style.strokeDasharray=alpha+' 1.01';
+        const pt=path.getPointAtLength(length*alpha);
+        marker.setAttribute('cx',pt.x);marker.setAttribute('cy',pt.y);
+        marker.style.opacity=String(blend>0&&blend<1?1:0);
+      }
+      const sampled=phase===3;
+      this.outcome.textContent=sampled?'G':'·';
+      this.outcome.parentElement.setAttribute('aria-label',sampled?'Recorded step 97: T T T A G G A T G':'Outcome at site 113 appears after the comparison');
+      this.outcomeStatus.textContent=sampled?'One of 512 positions changed.':'Awaiting the draw at site 113.';
+      if(was!==this.dataset.phase)this.dispatchEvent(new CustomEvent('dnacode:recorded-step',{detail:sampled?97:96}));
+      if(!this.request)this.play.innerHTML=p>=1?'<span aria-hidden="true">▶</span> Replay':'<span aria-hidden="true">▶</span> Play';
     }
   }
-  customElements.define('dnacode-sampling', SamplingDemo);
+  customElements.define('dnacode-sampling',RecordedSampling);
 })();

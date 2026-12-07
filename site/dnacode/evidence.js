@@ -27,6 +27,7 @@
         `<rect x="${x+6}" y="${68-46*v*progress}" width="16" height="${46*v*progress}" fill="${purple}"/>`+
         text(x,84,labels[i]);}).join('');
   }
+  const parts=JSON.parse(document.querySelector('#figure-derivations').textContent);
   const chapters={
     coverage:{title:'One pool, two readings',choices:[opts('Compared cells',['1','2','6']),opts('One-cell strength',['3','6','9'])],labels:['Pool','Specificity','Competitor coverage'],draw(c,t){
       const M=Number(c[0]),w=M===1?Number(c[1]):3,row=data.sweeps.find(a=>a[0]===M&&a[1]===w);
@@ -37,12 +38,12 @@
       const right=w===3?ring(266/1.5+88.7+17.3*M, (583.5-108.5*omit)/1.5-289,4.6):'';
       return {overlay:mark+(t>=1.4?right:''),box:[396,131],svg:text(6,21,'Compared alternatives')+Array.from({length:6},(_,i)=>dot(185+i*24,17,5,i<M?purple:'#e1dce6')).join('')+text(6,51,'6-mer divergence')+text(179,51,row[2].toFixed(3))+text(250,51,'MinGap '+signed(row[3]))+
        (t>=1?text(6,82,'Strongest competitor omitted')+text(240,82,(100*omit).toFixed(1)+'%'):''),
-       note:t<1?'The width counts alternative cells included during decoding.':t<2?'The selected pool contributes one point to the composition–margin plot.':w===3?'The right panel counts designs whose strongest competitor fell outside that set.':'The right panel shows strength 3. This omitted fraction comes from the separate strength audit.'};
+       note:t<1?'The width counts alternative cells included during decoding.':t<2?'The selected pool contributes one point to the composition–margin plot.':w===3?'Omitted in each seed: '+row[4].map(v=>(100*v).toFixed(1)+'%').join(', ')+'. Mean = '+(100*omit).toFixed(1)+'%.':'The right panel shows strength 3. This omitted fraction comes from the separate strength audit.'};
     }},
     program:{title:'Read one program dot',choices:[opts('Program',Object.keys(data.programs)),opts('Pool',Object.keys(display))],labels:['Six factors','Mean enrichment','Significant fraction'],draw(c,t){
       const q=data.programs[c[0]][c[1]],n=q['n_factors_q_below_0.05'],r=Math.sqrt(Math.max(0,q.mean_Z))*8,ang=n/6*Math.PI*2;
       const wedge=n===6?dot(276,45,r,purple):n===0?'':`<path d="M276 45 l0 ${-r} A${r} ${r} 0 ${n>3?1:0} 1 ${276+r*Math.sin(ang)} ${45-r*Math.cos(ang)} Z" fill="${purple}"/>`;
-      const col={real:63.5,direct:99.4,'DNA-CoDe':135.5}[c[1]],row=['B cell','CD4 T','CTL','CD14 mono','CD16 mono','DC','NK'].indexOf(c[0]);return {box:[156.8,153],overlay:ring(col,34.4+row*13.65,8),svg:text(6,20,'Six-factor program')+Array.from({length:6},(_,i)=>dot(14+i*20,49,5,t>=1.4&&i<n?purple:'#dcd6e1')).join('')+line(140,45,226,45)+`<circle cx="276" cy="45" r="${r}" stroke="${purple}" fill="white"/>`+(t>=1.4?wedge:'')+text(6,86,'Mean Z  '+q.mean_Z.toFixed(2))+text(173,86,'Passing q < 0.05   '+n+' / 6'),note:['Each cell program contains six factors defined from the training data.','Circle area encodes their average differential enrichment.','The filled sector counts factors passing the adjusted significance threshold.'][Math.round(t)]};
+      const col={real:63.5,direct:99.4,'DNA-CoDe':135.5}[c[1]],row=['B cell','CD4 T','CTL','CD14 mono','CD16 mono','DC','NK'].indexOf(c[0]);return {box:[156.8,153],overlay:ring(col,34.4+row*13.65,8),svg:parts.programs[c[0]][c[1]].map(([tf,z,pass],i)=>text(6+i*62,19,tf)+text(6+i*62,40,z.toFixed(2))+(t>=1.4?dot(16+i*62,52,4,pass?purple:'#ded9e2'):'')).join('')+text(6,91,t>=.6?'Average Z = '+q.mean_Z.toFixed(2):'Six factor-level Z scores')+(t>=1.4?text(192,91,n+' of 6 pass q < 0.05'):''),note:['Each cell program contains six factors defined from the training data.','Circle area encodes their average differential enrichment.','The filled sector counts factors passing the adjusted significance threshold.'][Math.round(t)]};
     }},
     census:{title:'From ranked tests to the printed count',choices:[opts('Pool',Object.keys(display))],labels:['Rank tests','Read cutoff','Count pairs'],draw(c,t){
       const p=c[0],pts=data.rank[p],n=data.counts[p],x=r=>33+Math.log10(r)/Math.log10(6153)*275,y=q=>85-Math.min(5,-Math.log10(Math.max(1e-5,q)))*14;
@@ -64,7 +65,12 @@
       return {svg:text(8,18,readable(r.ctx)+' · '+r.n+' designs')+line(x(0),25,x(0),87)+text(x(0),102,'0','middle')+(t>.5?interval(r.ct_z,...r.ct_ci,46,gray):'')+(t>1.4?interval(r.z,...r.ci,73,purple):''),note:['Each design is paired with its own original prediction.','Gray shows the matched control edit and its 95% interval.','Purple shows the motif-site edit. Mean change in the target score is '+signed(r.z)+' z units.'][Math.round(t)]};}},
     case:{title:'Follow CD14-D213 on the original figure',labels:['Whole design','Marked window','Predicted profile'],draw(c,t){
       const rects=[[45,13,325,34],[40,65,113,58],[200,66,174,57]],a=Math.min(1,Math.floor(t)),u=t-a,v=u*u*(3-2*u),r=rects[a].map((n,i)=>n+(rects[a+1][i]-n)*v);
-      return {overlay:`<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" rx="3" fill="none" stroke="${teal}" stroke-width="1.1"/>`,box:[376,133],note:['The shaded window locates positions 233–247 in the original attribution track.','Panel d enlarges that window. The two log-odds scores refer to the original and edited designs.','Follow the squares across all seven cell scores. The remaining traces are the five other featured designs.'][Math.round(t)]};}}
+      const shown=Math.round(t), panelRead=[
+        text(6,33,'Attribution at each position')+text(6,65,'Observed base × evaluator gradient')+text(6,92,'Highlighted window: positions 233–247'),
+        text(6,33,'Original call: 7.805')+text(6,60,'Highest remaining score after edit: 4.538')+text(6,87,'Call threshold: 6.084'),
+        text(6,33,'CD14 prediction for the square-marked design')+text(6,65,'Edited 9.847 − original 15.290 = −5.443 z')+text(6,92,'Six paired designs: mean CD14 change −7.402 z')
+      ][shown];
+      return {svg:panelRead,overlay:`<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" rx="3" fill="none" stroke="${teal}" stroke-width="1.1"/>`,box:[376,133],note:['The shaded window locates positions 233–247 in the original attribution track.','Panel d enlarges that window. The two log-odds scores refer to the original and edited designs.','Follow the squares across all seven cell scores. The remaining traces are the five other featured designs.'][Math.round(t)]};}}
   };
   for(const host of document.querySelectorAll('[data-evidence]')){
     const mode=host.dataset.evidence,lesson=chapters[mode],fig=host.closest('.journal-panel'),win=fig.querySelector('.paper-window');

@@ -19,6 +19,14 @@
     const width=phase===1?91:phase===2?239:389;
     return `<rect x="3" y="${y}" width="${width}" height="9.4" rx="2" fill="${purple}" fill-opacity=".085" stroke="${purple}" stroke-width=".65"/>`;
   };
+  const records=JSON.parse(document.querySelector('#source-calculations').textContent);
+  const cells=['B','CD4','CTL','CD14','CD16','DC','NK'];
+  function seven(values,labels,progress){
+    return values.map((v,i)=>{const x=12+i*53;
+      return text(x,16,cells[i])+line(x,68,x+30,68)+
+        `<rect x="${x+6}" y="${68-46*v*progress}" width="16" height="${46*v*progress}" fill="${purple}"/>`+
+        text(x,84,labels[i]);}).join('');
+  }
   const chapters={
     coverage:{title:'One pool, two readings',choices:[opts('Compared cells',['1','2','6']),opts('One-cell strength',['3','6','9'])],labels:['Pool','Specificity','Competitor coverage'],draw(c,t){
       const M=Number(c[0]),w=M===1?Number(c[1]):3,row=data.sweeps.find(a=>a[0]===M&&a[1]===w);
@@ -42,9 +50,14 @@
       return {svg:line(33,85,311,85)+line(33,12,33,85)+line(33,y(.05),310,y(.05),'#a89bb5')+text(315,y(.05)+3,'q = .05')+`<polyline points="${coords}" stroke="${purple}" stroke-width="2" fill="none"/>`+(t>=1.4?ring(x(n),y(.05),4):'')+text(33,104,'1')+text(310,104,'6,153 tests','end'),note:t<1?'Order all motif–cell tests in this pool by adjusted q.':t<1.6?'Read the rank where the curve crosses q = 0.05.':n.toLocaleString()+' pairs pass in the '+display[p]+' pool.'};
     }},
     probe:{title:'Two readouts, the same held-out loci',choices:[opts('Representation',srcProbe.map(r=>r[0]))],labels:['Representation','Profile readout','Cell readout'],draw(c,t){
-      const row=srcProbe.find(r=>r[0]===c[0]);const y=29+srcProbe.indexOf(row)*10.68;return {box:[396,121],overlay:rowBand(y, t<.65?1:t<1.5?2:3),svg:text(5,18,'19,891 reference windows')+text(5,44,c[0])+line(7,56,370,56)+text(5,79,'Profile correlation')+text(190,79,'Top-cell balanced accuracy')+ (t>.55?text(5,101,row[1].toFixed(3)):'')+(t>1.4?text(190,101,row[2].toFixed(3)):''),note:['One fixed representation per genomic window.','The first readout predicts a seven-cell accessibility profile.','The second predicts the cell with highest measured accessibility. Chance is 1/7.'][Math.round(t)]};}},
-    models:{title:'Compare the sampled pools',choices:[opts('Pool',srcGen.map(r=>r[0]))],labels:['Pool','Assign target','Read scores'],draw(c,t){
-      const i=srcGen.findIndex(r=>r[0]===c[0]),r=srcGen[i];const y=[35,46,57,68,88,99][i];return {box:[396,113],overlay:rowBand(y,t<1?1:3),svg:text(5,23,r[0])+text(5,50,i<4?'Unconditional pool':'Cell-conditioned pool')+line(5,61,370,61)+(t>.5?text(5,83,i<4?'Target assigned for evaluation':'Requested cell retained'):'')+(t>1.4?text(5,104,'Mean target hit  '+(100*r[1]).toFixed(1)+'%     ·     6-mer JSD  '+r[2].toFixed(4)):''),note:i<4?'The genomic model received no cell label during sampling. Its target hit is a reference for unconditional generation.':'The two PBMC pools share the fitted generator, evaluator and intended cell labels.'};}},
+      const i=srcProbe.findIndex(r=>r[0]===c[0]),row=srcProbe[i],lane=records.probe[i],rs=lane.r;
+      const mean=rs.reduce((a,b)=>a+b)/7;
+      return {svg:seven(rs,rs.map(v=>v.toFixed(3)),Math.min(1,.25+t))+text(6,106,'Mean of seven correlations = '+mean.toFixed(3)),
+        note:t<.7?'Frozen features ('+lane.dim+' dimensions) → training-set PCA (256) → ridge predictions for seven cell types.':t<1.5?'Each bar correlates predicted and measured accessibility across held-out loci in one cell type. The printed r averages those seven correlations.':'A separate logistic probe predicts the highest-accessibility cell. Its balanced accuracy is the mean recall across the seven true classes: '+row[2].toFixed(3)+'.'};}},
+    models:{title:'From scored designs to mean target hit',choices:[opts('Pool',srcGen.map(r=>r[0]))],labels:['Scores','Hits per cell','Pool mean'],draw(c,t){
+      const i=srcGen.findIndex(r=>r[0]===c[0]),runs=records.gen[i],hits=runs[0],rates=hits.map(v=>v/256),means=runs.map(row=>row.reduce((a,b)=>a+b)/(7*256));
+      return {svg:seven(rates,hits.map(String),Math.min(1,.25+t))+text(5,105,'Seed 0 · hits out of 256 designs per cell'),
+        note:t<.7?(i<4?'Unconditional samples receive their evaluation labels after generation.':'Each design carries the cell label requested during generation.') :t<1.5?'For each design, rank its seven calibrated scores. Count a hit when the highest-scoring cell matches the label.':'Mean the seven hit fractions per seed. '+means.map(v=>(100*v).toFixed(1)+'%').join(' / ')+' → reported mean '+(100*means.reduce((a,b)=>a+b)/means.length).toFixed(1)+'%.'};}},
     cohort:{title:'Read the paired-effect interval',choices:[opts('Cohort',data.cohorts.map(a=>a.ctx))],labels:['Designs','Matched control','Paired effect'],draw(c,t){
       const r=data.cohorts.find(a=>a.ctx===c[0]),x=v=>38+(v+11)/15*290;
       const interval=(v,lo,hi,y,col)=>line(x(lo),y,x(hi),y,col,2)+dot(x(v),y,4,col);

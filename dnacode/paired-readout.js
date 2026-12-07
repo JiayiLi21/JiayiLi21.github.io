@@ -27,6 +27,8 @@
   function render(){
     const {step,values}=points[+input.value];
     label.value=step;
+    const names=['Target','Strongest competitor'];
+    host.querySelector('.paired-scale').innerHTML=values.slice(0,2).map((pair,i)=>'<div><b>'+names[i]+'</b>'+pair.map((n,j)=>'<span><i style="width:'+Math.max(0,n)/1.5*100+'%"></i><small>'+['Standard','DNA-CoDe'][j]+' '+n.toFixed(3)+'</small></span>').join('')+'</div>').join('');
     input.setAttribute('aria-valuetext','Reverse step '+step+' of 127');
     values.forEach((pair,i)=>pair.forEach((v,j)=>{rows[i].cells[j+1].textContent=format(v,i)}));
     // Same axes as the printed plate: x −4…131, y −0.23…0.32.
@@ -55,5 +57,6 @@
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
   new IntersectionObserver(entries=>{if(!entries[0].isIntersecting)stop()}).observe(host);
   host.querySelector('.paired-controls').hidden=false;
+  host.querySelectorAll('[data-stop]').forEach(b=>b.onclick=()=>{stop();input.value=points.findIndex(p=>p.step===Number(b.dataset.stop));render();});
   stop();render();
 })();

@@ -40,6 +40,8 @@
           if(leader?.tagName==='path')leader.classList.add('rr-guided-end');
           return {match,leg,guide,marker:group.querySelector('[data-moving-base]'),firstLength:match.getTotalLength(),secondLength:guide.getTotalLength(),emphasis:group.dataset.base==='G'||group.dataset.base==='T'};
         });
+        const reveal=this.querySelector('[data-draw-toggle]');
+        reveal.onclick=()=>{this.stop();this.render(this.progress>=.74 && this.progress<.84?1:.74);this.button();};
         this.play.addEventListener('click',()=>this.startOrPause());
         this.range.addEventListener('input',()=>{this.stop();this.render(+this.range.value/1000);this.button();});
       }
@@ -47,7 +49,7 @@
       document.addEventListener('visibilitychange',this.hiddenPage);
       this.motion.addEventListener('change',this.motionChange);
       this.querySelector('.rr-transport').hidden=false;
-      this.render(this.progress??0);this.stop();
+      this.render(this.progress??.74);this.stop();
     }
     disconnectedCallback() {
       this.stop();this.observer?.disconnect();
@@ -97,6 +99,7 @@
     }
     beginComparison() {this.stop();this.render(0);this.button();}
     render(p) {
+      this.querySelector('[data-draw-toggle]').textContent=p>=.74&&p<.84?'Reveal recorded draw':'Before draw';
       this.progress=p;this.range.value=Math.round(1000*p);
       const phase=phaseAt(p), sampled=phase===3;
       const previous=this.dataset.phase;

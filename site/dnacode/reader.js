@@ -90,12 +90,4 @@
     new IntersectionObserver(entries=>{if(!entries[0].isIntersecting)stop();}).observe(host);
     document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
   });
-  const score=document.querySelector('[data-score-story]');
-  const scorePlate=score.querySelector('.instrument');
-  function draw(mode){
-    scorePlate.replaceChildren();observed(scorePlate,values,mode);
-    score.querySelectorAll('[data-score]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.score===mode)));
-  }
-  score.querySelectorAll('[data-score]').forEach(b=>b.onclick=()=>draw(b.dataset.score));
-  draw('raw');
 })();

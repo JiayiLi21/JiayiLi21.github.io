@@ -22,8 +22,7 @@
  playGen.onclick=()=>{if(ticking){stopGen();return;}if(+track.value===127)frame(0);playGen.textContent='Pause';ticking=setInterval(()=>{frame(+track.value+1);if(+track.value===127)stopGen();},145);};
  const sample=document.querySelector('dnacode-sampling');
  const seek=()=>{stopGen();frame(96);};
- gen.querySelector('.ml-zoom').onclick=()=>{seek();sample.showReading('target');location.hash='next-draw';document.getElementById('next-draw').scrollIntoView({block:'start'});};
- sample.addEventListener('click',event=>{if(event.target.closest('[data-mode]'))seek();if(event.target.closest('.sd-draw')){stopGen();if(sample.dataset.phase==='before')seek();}});
- const observer=new MutationObserver(()=>{if(sample.dataset.phase==='after')frame(97);});observer.observe(sample,{attributes:true,attributeFilter:['data-phase']});
+ gen.querySelector('.ml-zoom').onclick=()=>{seek();sample.beginComparison();location.hash='next-draw';document.getElementById('next-draw').scrollIntoView({block:'start'});};
+ sample.addEventListener('dnacode:recorded-step',event=>{stopGen();frame(event.detail);});
  stopOffscreen(gen,stopGen);frame(0);
 })();

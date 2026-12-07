@@ -8,7 +8,20 @@
   const slider = one('input'), play = one('[data-point-play]');
   const marker = panel.querySelector('.point-pin'), bar = panel.querySelector('.point-barpin');
   const lanes = [...root.querySelectorAll('.point-lane')];
-  const steps = ['Profile', 'Plotted point', 'Pool statistic'];
+  const steps = ['Design profile', 'UMAP coordinate', 'Pool statistic'];
+  const axis = document.createElement('div');
+  axis.className = 'point-vector';
+  one('[data-point-title]').after(axis);
+  const glyphs = data.cells.map(name => {
+    const cell = document.createElement('span');
+    cell.title = name;
+    const ink = document.createElement('i'); cell.append(ink);axis.append(cell);
+    return ink;
+  });
+  const tag = document.createElementNS('http://www.w3.org/2000/svg','text');
+  tag.setAttribute('class','map-design-id');tag.setAttribute('text-anchor','middle');
+  tag.setAttribute('paint-order','stroke');tag.setAttribute('stroke','white');tag.setAttribute('stroke-width','2');
+  marker.parentElement.append(tag);
   let timer;
   function render() {
     const k = cell.selectedIndex, phase = Number(slider.value), name = cell.value;
@@ -26,11 +39,21 @@
       : '5,376 designs · 768 per intended cell type · all three generation seeds';
     one('[data-point-note]').textContent = [
       'These are the seven raw evaluator scores for this design. The paper log-transforms and scales each score using the held-out real sequences.',
-      'The ring locates this exact score profile on the '+arm.value+' map. All three maps use the UMAP fitted on real sequences. Each shows 1,792 dots.',
+      'The ring marks this design on the '+arm.value+' map. Its seven normalized scores pass through the UMAP fitted to 1,792 held-out real elements.',
       'Average these seven distances in the original profile space to get '+pool.S7.toFixed(2)+'. Dividing by the real-reference value ('+data.reference.toFixed(2)+') gives the printed '+pool.ratio.toFixed(2)+'×.'
     ][phase];
+    axis.hidden=phase===2;
+    glyphs.forEach((glyph,i)=>{
+      const x=row.scores[i]/Math.max(...row.scores);
+      glyph.style.height=(10+85*x)+'%';
+      glyph.parentElement.title=data.cells[i]+' · '+row.scores[i].toFixed(2);
+      glyph.parentElement.classList.toggle('point-target',i===k);
+    });
+    tag.textContent=name+' · #'+row.number;
+    tag.setAttribute('x',String(Math.max(25,Math.min(367,row.xy[0]))));
+    tag.setAttribute('y',String(row.xy[1]-7));tag.style.opacity=phase===1?'1':'0';
     marker.setAttribute('transform','translate('+row.xy.join(' ')+')');
-    marker.style.opacity = phase === 1 ? '1' : '0';
+    marker.style.opacity = phase === 1 ? '1' : phase === 0 ? '.35' : '0';
     bar.setAttribute('x', arm.value === 'Standard' ? '146' : '276');
     bar.setAttribute('width', arm.value === 'Standard' ? '85' : '116');
     bar.setAttribute('y','122'); bar.style.opacity = phase === 2 ? '1' : '0';

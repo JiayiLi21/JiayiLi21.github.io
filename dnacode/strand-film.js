@@ -18,7 +18,18 @@
   const ns = 'http://www.w3.org/2000/svg';
   const slider = one('[data-sf-scrub]'), play = one('[data-sf-play]');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const duration = 21000, starts = [0, 290, 620, 840];
+  const duration = 27720, end = 1320, starts = [0, 290, 620, 1000];
+  const evaluation = one('.sf-eval');
+  const benchmark = JSON.parse(document.querySelector('#pbmc .er-data').textContent);
+  const example = benchmark.records['DNA-CoDe'];
+  const rows = benchmark.names.map((name, i) => {
+    const row = document.createElement('div');
+    row.innerHTML = '<span></span><i><b></b></i><output></output>';
+    row.firstChild.textContent = name;
+    if (i === benchmark.target) row.className = 'intended';
+    evaluation.querySelector('.eval-rows').append(row);
+    return row;
+  });
   const substr = [109,117];
   const unit = x => Math.min(1, Math.max(0, x));
   const smooth = x => {const t=unit(x);return t*t*(3-2*t);};
@@ -72,10 +83,23 @@
     one('[data-sf-count]').textContent=s===0?'Starting noise state':count+' of 512 positions changed';
   }
   function render(value) {
-    p=Math.max(0,Math.min(1000,value));slider.value=String(Math.round(p));
-    const chapter=p<290?0:p<620?1:p<840?2:3;
+    p=Math.max(0,Math.min(end,value));slider.value=String(Math.round(p));
+    const chapter=p<290?0:p<620?1:p<1000?2:3;
     const cut=motion.matches?Number(p>=290):ramp(p,280,300);
-    show(learn,1-cut);show(generate,cut);
+    show(learn,1-cut);const evaluating = ramp(p,990,1000);
+    show(generate,cut*(1-evaluating));show(evaluation,evaluating);
+    if (evaluating > 0) {
+      const prefix = example.prefix[Math.floor(unit((p-1120)/192)*(example.prefix.length-1))];
+      const count = p>=1120;
+      rows.forEach((row,i) => {
+        const val = count ? prefix.hits[i]/prefix.n : example.raw[i]/Math.max(...example.raw);
+        row.querySelector('b').style.width = (100*val)+'%';
+        row.querySelector('output').value = count ? prefix.hits[i]+' / '+prefix.n : example.raw[i].toFixed(2);
+      });
+      evaluation.querySelector('[data-eval-result]').textContent = count ?
+        'Seed 0 · mean target hit '+(100*prefix.hits.reduce((a,b)=>a+b,0)/(prefix.n*rows.length)).toFixed(1)+'%' :
+        'Raw margin +0.235 · CD14 ranks first after calibration';
+    }
     const comparing=motion.matches?Number(p>=620&&p<840):ramp(p,610,625)*(1-ramp(p,835,855));
     show(chart,comparing);show(spark,1-comparing);
     const forward=unit(p/152);
@@ -104,7 +128,7 @@
       // The bars reveal archived values; intermediate animation lengths represent no extra measurements.
       bar.style.width=(growth*support[i])+'%';out.textContent=growth>=.995?support[i].toFixed(1)+'%':'—';
     }
-    const fit=one('[data-sf-fit]');fit.textContent=chapter===0?'· training':'· weights fixed';fit.parentElement.classList.toggle('sf-frozen',chapter!==0);
+    const fit=one('[data-sf-fit]');fit.textContent=chapter===0?'· training':chapter===3?'· evaluation':'· weights fixed';fit.parentElement.style.visibility=chapter===3?'hidden':'';fit.parentElement.classList.toggle('sf-frozen',chapter!==0);
     let caption=p<135?'Adding noise changes two letters in this training example.'
       :p<290?'Given the original T, the training target assigns T five times the weight of C at this noise level.'
       :p<620?'Generation starts from a fresh random strand. Each teal mark shows where the latest draw changed a base.'
@@ -112,23 +136,24 @@
       :p<793?'G has more support under the target condition. Comparing the two readings raises its weight for the next draw.'
       :p<840?'The next recorded draw changes A to G at position 113. The other 511 positions stay the same.'
       :p<1000?'The same fitted model continues reading each new strand across cell contexts.'
-      :'The final recorded window is shown in its place on the 512-base strand.';
+      :p<1120?'A separate benchmark example shows how a completed design is scored across seven cells.'
+      :'Count calibrated target hits within each cell, then average the seven rates.';
     if(caption!==lastCopy){one('[data-sf-caption]').textContent=caption;lastCopy=caption;}
     if(chapter!==lastChapter){steps.forEach((el,i)=>{if(chapter===i)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');});lastChapter=chapter;}
-    slider.setAttribute('aria-valuetext',steps[chapter].textContent+(chapter===0?'':', reverse step '+time));
-    scene.dispatchEvent(new CustomEvent('strandfilm:progress',{bubbles:true,detail:{progress:p/1000}}));
+    slider.setAttribute('aria-valuetext',steps[chapter].textContent+(chapter===0||chapter===3?'':', reverse step '+time));
+    scene.dispatchEvent(new CustomEvent('strandfilm:progress',{bubbles:true,detail:{progress:Math.min(1,p/1000)}}));
   }
   function pause(){
     playing=false;cancelAnimationFrame(raf);play.setAttribute('aria-pressed','false');
-    play.querySelector('span').textContent=p>=1000?'Replay':'Play';
-    play.setAttribute('aria-label',p>=1000?'Replay the method walkthrough':'Play the method walkthrough');
+    play.querySelector('span').textContent=p>=end?'Replay':'Play';
+    play.setAttribute('aria-label',p>=end?'Replay the method walkthrough':'Play the method walkthrough');
   }
   function start(){
     if(playing){pause();return;}
-    if(p>=1000)render(0);
+    if(p>=end)render(0);
     playing=true;play.setAttribute('aria-pressed','true');play.querySelector('span').textContent='Pause';play.setAttribute('aria-label','Pause the method walkthrough');
     const origin=p, began=performance.now();
-    function tick(now){if(!playing)return;render(origin+(now-began)*1000/duration);if(p>=1000){pause();return;} raf=requestAnimationFrame(tick);}
+    function tick(now){if(!playing)return;render(origin+(now-began)*end/duration);if(p>=end){pause();return;} raf=requestAnimationFrame(tick);}
     raf=requestAnimationFrame(tick);
   }
   play.addEventListener('click',start);
@@ -178,7 +203,7 @@
   dialog.innerHTML = '<form method="dialog"><button aria-label="Close video" autofocus>×</button></form><video controls playsinline controlslist="nodownload" preload="none" aria-label="From training to sampling"></video>';
   document.body.append(dialog);
   const video = dialog.querySelector('video');
-  const lead = .7, runningTime = 21;
+  const lead = .7, runningTime = 27.72;
   trigger.addEventListener('click', () => {
     if (play.getAttribute('aria-pressed') === 'true') play.click();
     if (!video.hasAttribute('src')) video.setAttribute('src', 'figures/training-to-sampling.mp4');
@@ -192,7 +217,7 @@
   dialog.addEventListener('close', () => {
     video.pause();
     if (video.readyState >= 1) {
-      slider.value = Math.round(1000 * Math.min(1, Math.max(0, (video.currentTime - lead) / runningTime)));
+      slider.value = Math.round(Number(slider.max) * Math.min(1, Math.max(0, (video.currentTime - lead) / runningTime)));
       slider.dispatchEvent(new Event('input', {bubbles:true}));
     }
     trigger.focus({preventScroll:true});

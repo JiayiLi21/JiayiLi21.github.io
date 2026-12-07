@@ -9,7 +9,7 @@
     const profile = figure.querySelector('.er-profile'), pool=figure.querySelector('.er-pool'), seeds=figure.querySelector('.er-seeds');
     const profileRows = Array.from(profile.querySelector('tbody').rows);
     const poolRows=Array.from(pool.querySelector('tbody').rows), seedRows=Array.from(seeds.querySelector('tbody').rows);
-    const main = figure.closest('section').querySelector('.pr-table');
+    const main = document.querySelector('#pr-view-'+data.assay+' .pr-table');
     const numbers = Array.from(main.tBodies[0].rows);
     const target = data.target, names=data.names;
     let clock=null;

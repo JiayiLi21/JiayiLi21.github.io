@@ -164,3 +164,37 @@
   }
   stage.addEventListener('strandfilm:progress', locate);
 })();
+
+// The native player shares the interactive timeline and returns to the viewed position.
+(() => {
+  const trigger = document.querySelector('[data-sf-cinema]');
+  if (!trigger) return;
+  const scene = trigger.closest('.strand-film');
+  const slider = scene.querySelector('[data-sf-scrub]');
+  const play = scene.querySelector('[data-sf-play]');
+  const dialog = document.createElement('dialog');
+  dialog.className = 'sf-screen';
+  dialog.setAttribute('aria-label', 'From training to sampling');
+  dialog.innerHTML = '<form method="dialog"><button aria-label="Close video" autofocus>×</button></form><video controls playsinline controlslist="nodownload" preload="none" aria-label="From training to sampling"></video>';
+  document.body.append(dialog);
+  const video = dialog.querySelector('video');
+  const lead = .7, runningTime = 21;
+  trigger.addEventListener('click', () => {
+    if (play.getAttribute('aria-pressed') === 'true') play.click();
+    if (!video.hasAttribute('src')) video.setAttribute('src', 'figures/training-to-sampling.mp4');
+    dialog.showModal();
+    const position = Number(slider.value) / Number(slider.max);
+    const seek = () => {video.currentTime = position >= 1 || position === 0 ? 0 : lead + runningTime * position;};
+    if (video.readyState >= 1) seek();
+    else video.addEventListener('loadedmetadata', seek, {once:true});
+    video.play().catch(() => {});
+  });
+  dialog.addEventListener('close', () => {
+    video.pause();
+    if (video.readyState >= 1) {
+      slider.value = Math.round(1000 * Math.min(1, Math.max(0, (video.currentTime - lead) / runningTime)));
+      slider.dispatchEvent(new Event('input', {bubbles:true}));
+    }
+    trigger.focus({preventScroll:true});
+  });
+})();

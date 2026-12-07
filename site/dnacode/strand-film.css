@@ -61,3 +61,6 @@
 .paper-focus-lens rect{opacity:0}.training-stage .strand-film{margin-top:.7rem}.sf-native{display:block;width:100%;height:auto;margin:.7rem 0;background:white}
 
 .sf-controls[hidden]{display:none}
+
+.sf-cinema{display:grid;place-items:center;width:31px;height:31px;flex:0 0 auto;padding:4px;color:#645677;border:1px solid #cfc7d7;border-radius:4px;background:white;cursor:pointer}.sf-cinema svg{width:20px;height:20px}
+.sf-screen{box-sizing:border-box;width:min(94vw,1140px);max-width:94vw;padding:0;border:1px solid #d9d3df;border-radius:5px;background:white;color:#443b50}.sf-screen::backdrop{background:rgba(35,32,40,.75)}.sf-screen video{width:100%;display:block;max-height:82dvh;background:white}.sf-screen form{display:flex;justify-content:flex-end;margin:0;padding:4px 7px}.sf-screen button{width:30px;height:30px;border:0;color:#564a62;background:white;cursor:pointer;font:400 25px/1 Arial}

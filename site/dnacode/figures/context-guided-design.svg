@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='utf-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 275" width="350pt" height="275pt" role="img">
   <title>Contextual decoding for cell-type-specific regulatory DNA design</title>
-  <desc>One model reads the same strand under target and alternative cell conditions. Two fine strokes below each nucleotide compare the support that the model assigns to that same nucleotide in each condition. Within each condition the four weights sum to one. The teal and gray strokes share a scale. The strand below is the observed final sample, aligned to the same positions. Both excerpts come from one recorded trajectory; the upper window shows its midpoint.</desc>
+  <desc>The target and alternative cells condition one diffusion language model. Each column follows one fixed position of a recorded strand from the initial noise draw to the sampled DNA. Each trail changes lane when that position changes base. Teal segments mark observed substitutions to bases that received greater substitution support under the target condition than the pooled alternative conditions just before that update. Marks indicate model preference, not a deterministic choice. The initial and sampled sequence excerpts have identical coordinates.</desc>
   <g data-part="contexts">
-    <g transform="translate(28.440 3) scale(0.97)">
+    <g transform="translate(40.800 1) scale(0.9)">
       <g id="target-cell" transform="translate(75,24) scale(0.82) translate(-85,-57)">
         <path transform="matrix(1,0,0,-1,0,356.25828)" d="M73.843 318.501C67.72 314.759 66.869 311.782 64.318 305.376 62.05 299.565 62.816 292.138 65.594 286.667 70.838 276.151 86.343 271.587 95.953 277.398 107.433 284.258 113.187 303.222 102.387 314.05 98.646 317.82 93.94 319.663 89.121 320.683 81.638 322.299 78.094 320.91 73.843 318.501Z" fill="#d9e8ea" fill-rule="evenodd" />
         <path transform="matrix(1,0,0,-1,0,356.25828)" d="M76.167 314.957C70.809 311.981 69.42 306.056 68.655 301.833 67.38 294.066 68.457 286.866 75.43 282.642 78.945 280.573 86.343 278.532 90.425 279.666 95.556 281.14 98.447 285.364 101.225 289.502 104.343 294.066 105.506 298.516 103.691 304.923 102.302 309.713 99.213 314.277 94.706 315.864 86.882 318.642 82.687 318.274 76.167 314.957Z" fill="#c0b3d7" fill-rule="evenodd" />
@@ -41,157 +41,340 @@
         <path transform="matrix(1,0,0,-1,0,356.25828)" stroke-width=".48188" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke="#8e879f" d="M235.616 300.699C234.652 300.274 233.518 300.274 233.518 301.039 233.518 301.124 233.518 301.209 233.433 301.323 233.603 304.157 232.866 309.401 231.335 310.62 229.805 311.839 233.915 312.604 233.376 313.285 232.809 314.05 232.299 313.455 231.591 312.604 230.769 311.839 230.457 311.839 229.465 312.264L229.323 312.349C227.452 313.37 224.787 314.589 221.811 315.269 220.904 315.439 221.811 316.488 221.953 317.168 222.123 317.849 222.293 318.189 221.811 318.359 221.329 318.642 221.386 318.104 220.989 316.998 220.592 315.808 220.195 315.524 219.288 315.524L217.191 315.609C215.887 315.609 216.142 316.658 216.142 317.083 216.142 317.508 215.66 318.104 215.235 317.764 214.838 317.508 215.405 316.828 215.235 316.233 215.093 315.609 214.668 315.439 214.214 315.184 214.214 315.184 210.387 313.795 207.978 311.924 204.321 308.466 203.357 301.578 203.613 298.46 203.868 295.285 207.014 288.312 208.375 286.752 208.857 286.242 210.246 285.704 210.246 284.598 210.246 283.748 210.331 283.039 209.906 281.82 209.509 280.715 210.472 280.46 210.557 281.055 210.728 281.65 210.954 282.019 211.209 282.869 211.38 283.833 211.691 283.748 212.74 283.634 213.647 283.209 214.668 282.784 215.745 282.529 215.802 282.104 216.057 282.019 215.887 281.225 215.802 280.46 215.745 279.354 216.312 279.241 216.879 279.156 216.879 279.949 216.879 280.715 216.879 281.31 217.02 282.019 217.106 282.274 218.154 282.189 219.288 282.189 220.422 282.359 226.233 283.294 227.707 285.534 229.068 289.502 229.805 291.571 230.683 292.875 231.335 294.321 231.676 294.86 232.157 294.86 232.639 294.576 233.291 294.236 233.376 294.236 233.376 294.86 233.376 295.54 232.809 295.625 232.469 295.795 232.157 295.965 231.987 296.05 232.072 296.39 232.243 296.73 232.384 297.099 232.554 297.354V297.439C233.121 298.46 233.603 298.715 234.822 298.998 235.956 299.168 236.58 298.46 236.92 300.274 237.061 301.748 236.58 301.124 235.616 300.699Z" />
       </g>
       <text x="264" y="29" fill="#788295" font-family="Arial, Liberation Sans, sans-serif" font-size="16" font-weight="400" text-anchor="middle">…</text>
-      <text x="75" y="65" font-size="16" font-weight="600" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#297c87">Target</text>
-      <text x="227" y="65" font-size="16" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#858095">Alternatives</text>
+      <text x="75.000" y="65.000" font-size="16" font-weight="600" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#25808A">Target</text>
+      <text x="227.000" y="65.000" font-size="16" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#85808F">Alternatives</text>
     </g>
+    <path d="M109 66 Q109 72 117 72 H163" fill="none" stroke="#95B9BB" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M243 66 Q243 72 235 72 H187" fill="none" stroke="#C3BDCF" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M163 72 Q171 72 175 77 Q179 72 187 72" fill="none" stroke="#AD9EBA" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
   </g>
   <g data-part="strand">
-    <text x="175" y="99" font-size="23" font-weight="600" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#705aa0">DNA-CoDe</text>
-    <text x="175" y="116" font-size="12.3" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#80788c">Diffusion language model</text>
-    <text x="62.5" y="154" font-size="13.65" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#534860" data-position="249">T</text>
-    <text x="77.5" y="154" font-size="13.65" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#534860" data-position="250">G</text>
-    <text x="92.5" y="154" font-size="13.65" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#534860" data-position="251">T</text>
-    <text x="107.5" y="154" font-size="13.65" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#534860" data-position="252">G</text>
-    <text x="122.5" y="154" font-size="13.65" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#534860" data-position="253">A</text>
-    <text x="137.5" y="154" font-size="13.65" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#534860" data-position="254">A</text>
-    <text x="152.5" y="154" font-size="13.65" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#534860" data-position="255">A</text>
-    <text x="167.5" y="154" font-size="13.65" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#534860" data-position="256">G</text>
-    <text x="182.5" y="154" font-size="13.65" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#534860" data-position="257">A</text>
-    <text x="197.5" y="154" font-size="13.65" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#534860" data-position="258">T</text>
-    <text x="212.5" y="154" font-size="13.65" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#534860" data-position="259">A</text>
-    <text x="227.5" y="154" font-size="13.65" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#534860" data-position="260">T</text>
-    <text x="242.5" y="154" font-size="13.65" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#534860" data-position="261">G</text>
-    <text x="257.5" y="154" font-size="13.65" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#534860" data-position="262">T</text>
-    <text x="272.5" y="154" font-size="13.65" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#534860" data-position="263">C</text>
-    <text x="287.5" y="154" font-size="13.65" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#534860" data-position="264">A</text>
-    <text x="49.75" y="154" font-size="10.101" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#9b94a7">…</text>
-    <text x="300.25" y="154" font-size="10.101" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#9b94a7">…</text>
+    <text x="175.000" y="96.000" font-size="21.5" font-weight="600" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#655385">DNA-CoDe</text>
+    <text x="175.000" y="113.000" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#746E7E">Diffusion language model</text>
+    <text x="175.000" y="133.000" font-size="12.3" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#746E7E">Noisy DNA</text>
+    <text x="54.250" y="151.000" font-size="15.1" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#8A809B" data-position="249">A</text>
+    <text x="70.350" y="151.000" font-size="15.1" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#8A809B" data-position="250">A</text>
+    <text x="86.450" y="151.000" font-size="15.1" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#8A809B" data-position="251">T</text>
+    <text x="102.550" y="151.000" font-size="15.1" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#8A809B" data-position="252">T</text>
+    <text x="118.650" y="151.000" font-size="15.1" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#8A809B" data-position="253">C</text>
+    <text x="134.750" y="151.000" font-size="15.1" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#8A809B" data-position="254">G</text>
+    <text x="150.850" y="151.000" font-size="15.1" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#8A809B" data-position="255">C</text>
+    <text x="166.950" y="151.000" font-size="15.1" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#8A809B" data-position="256">T</text>
+    <text x="183.050" y="151.000" font-size="15.1" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#8A809B" data-position="257">C</text>
+    <text x="199.150" y="151.000" font-size="15.1" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#8A809B" data-position="258">T</text>
+    <text x="215.250" y="151.000" font-size="15.1" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#8A809B" data-position="259">A</text>
+    <text x="231.350" y="151.000" font-size="15.1" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#8A809B" data-position="260">A</text>
+    <text x="247.450" y="151.000" font-size="15.1" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#8A809B" data-position="261">T</text>
+    <text x="263.550" y="151.000" font-size="15.1" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#8A809B" data-position="262">C</text>
+    <text x="279.650" y="151.000" font-size="15.1" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#8A809B" data-position="263">G</text>
+    <text x="295.750" y="151.000" font-size="15.1" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#8A809B" data-position="264">A</text>
+    <text x="39.277" y="151.000" font-size="11.023" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#A59CAC">…</text>
+    <text x="310.723" y="151.000" font-size="11.023" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#A59CAC">…</text>
   </g>
   <g data-part="compare">
-    <g data-position="249" data-target-weight="0.712664" data-reference-weight="0.570065">
-      <path d="M56.800 159.000 h11.400" stroke="#e7e4ec" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M56.800 159.000 h8.124" stroke="#297c87" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M56.800 163.700 h11.400" stroke="#e7e4ec" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M56.800 163.700 h6.499" stroke="#858095" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <g data-position="249">
+      <path d="M54.250 155.400 Q54.250 156.700 50.941 158.000" fill="none" stroke="#C6BACF" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" data-from="0" data-to="0" />
+      <path d="M50.941 158.000 C50.941 159.504 55.353 159.504 55.353 161.008" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="1" data-target-favored="true" />
+      <path d="M55.353 161.008 V164.497" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="1" data-to="4" />
+      <path d="M55.353 164.497 C55.353 166.097 53.147 166.097 53.147 167.697" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="4" data-target-favored="false" />
+      <path d="M53.147 167.697 C53.147 168.566 57.559 168.566 57.559 169.435" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="5" data-target-favored="false" />
+      <path d="M57.559 169.435 C57.559 170.221 50.941 170.221 50.941 171.007" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="6" data-target-favored="true" />
+      <path d="M50.941 171.007 C50.941 172.385 57.559 172.385 57.559 173.763" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="8" data-target-favored="false" />
+      <path d="M57.559 173.763 C57.559 174.374 53.147 174.374 53.147 174.985" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="9" data-target-favored="false" />
+      <path d="M53.147 174.985 C53.147 175.554 55.353 175.554 55.353 176.124" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="10" data-target-favored="true" />
+      <path d="M55.353 176.124 C55.353 176.656 50.941 176.656 50.941 177.188" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="11" data-target-favored="true" />
+      <path d="M50.941 177.188 C50.941 177.688 53.147 177.688 53.147 178.188" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="12" data-target-favored="false" />
+      <path d="M53.147 178.188 C53.147 179.106 55.353 179.106 55.353 180.023" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="14" data-target-favored="true" />
+      <path d="M55.353 180.023 C55.353 180.849 53.147 180.849 53.147 181.674" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="16" data-target-favored="false" />
+      <path d="M53.147 181.674 C53.147 182.776 55.353 182.776 55.353 183.877" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="19" data-target-favored="true" />
+      <path d="M55.353 183.877 C55.353 184.537 53.147 184.537 53.147 185.198" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="21" data-target-favored="false" />
+      <path d="M53.147 185.198 C53.147 185.509 57.559 185.509 57.559 185.820" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="22" data-target-favored="false" />
+      <path d="M57.559 185.820 C57.559 186.689 53.147 186.689 53.147 187.558" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="25" data-target-favored="false" />
+      <path d="M53.147 187.558 V192.785" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="25" data-to="45" />
+      <path d="M53.147 192.785 C53.147 194.385 57.559 194.385 57.559 195.985" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="45" data-target-favored="true" />
+      <path d="M57.559 195.985 V207.800 C57.559 210.800 54.250 210.800 54.250 212.000" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="45" data-to="127" />
     </g>
-    <g data-position="250" data-target-weight="0.281929" data-reference-weight="0.138541">
-      <path d="M71.800 159.000 h11.400" stroke="#e7e4ec" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M71.800 159.000 h3.214" stroke="#297c87" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M71.800 163.700 h11.400" stroke="#e7e4ec" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M71.800 163.700 h1.579" stroke="#858095" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <g data-position="250">
+      <path d="M70.350 155.400 Q70.350 156.700 67.041 158.000" fill="none" stroke="#C6BACF" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" data-from="0" data-to="0" />
+      <path d="M67.041 158.000 C67.041 159.504 69.247 159.504 69.247 161.008" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="1" data-target-favored="false" />
+      <path d="M69.247 161.008 V162.554" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="1" data-to="3" />
+      <path d="M69.247 162.554 C69.247 164.154 67.041 164.154 67.041 165.754" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="3" data-target-favored="true" />
+      <path d="M67.041 165.754 C67.041 166.725 71.453 166.725 71.453 167.697" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="4" data-target-favored="true" />
+      <path d="M71.453 167.697 C71.453 168.566 73.659 168.566 73.659 169.435" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="5" data-target-favored="false" />
+      <path d="M73.659 169.435 C73.659 170.221 69.247 170.221 69.247 171.007" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="6" data-target-favored="false" />
+      <path d="M69.247 171.007 C69.247 171.725 67.041 171.725 67.041 172.442" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="7" data-target-favored="true" />
+      <path d="M67.041 172.442 C67.041 173.103 71.453 173.103 71.453 173.763" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="8" data-target-favored="true" />
+      <path d="M71.453 173.763 C71.453 174.943 73.659 174.943 73.659 176.124" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="10" data-target-favored="false" />
+      <path d="M73.659 176.124 C73.659 176.656 71.453 176.656 71.453 177.188" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="11" data-target-favored="true" />
+      <path d="M71.453 177.188 C71.453 177.688 73.659 177.688 73.659 178.188" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="12" data-target-favored="false" />
+      <path d="M73.659 178.188 V178.474" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="12" data-to="16" />
+      <path d="M73.659 178.474 C73.659 180.074 71.453 180.074 71.453 181.674" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="16" data-target-favored="true" />
+      <path d="M71.453 181.674 V207.800 C71.453 210.800 70.350 210.800 70.350 212.000" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="16" data-to="127" />
     </g>
-    <g data-position="251" data-target-weight="0.722993" data-reference-weight="0.613614">
-      <path d="M86.800 159.000 h11.400" stroke="#e7e4ec" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M86.800 159.000 h8.242" stroke="#297c87" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M86.800 163.700 h11.400" stroke="#e7e4ec" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M86.800 163.700 h6.995" stroke="#858095" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <g data-position="251">
+      <path d="M86.450 155.400 Q86.450 156.700 89.759 158.000" fill="none" stroke="#C6BACF" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" data-from="0" data-to="0" />
+      <path d="M89.759 158.000 V160.351" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="0" data-to="2" />
+      <path d="M89.759 160.351 C89.759 161.951 85.347 161.951 85.347 163.551" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="2" data-target-favored="false" />
+      <path d="M85.347 163.551 V164.497" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="2" data-to="4" />
+      <path d="M85.347 164.497 C85.347 166.097 87.553 166.097 87.553 167.697" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="4" data-target-favored="true" />
+      <path d="M87.553 167.697 V172.924" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="4" data-to="10" />
+      <path d="M87.553 172.924 C87.553 174.524 83.141 174.524 83.141 176.124" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="10" data-target-favored="true" />
+      <path d="M83.141 176.124 C83.141 177.156 89.759 177.156 89.759 178.188" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="12" data-target-favored="false" />
+      <path d="M89.759 178.188 V179.242" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="12" data-to="17" />
+      <path d="M89.759 179.242 C89.759 180.842 85.347 180.842 85.347 182.442" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="17" data-target-favored="false" />
+      <path d="M85.347 182.442 V188.686" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="17" data-to="34" />
+      <path d="M85.347 188.686 C85.347 190.286 89.759 190.286 89.759 191.886" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="34" data-target-favored="true" />
+      <path d="M89.759 191.886 V203.199" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="34" data-to="89" />
+      <path d="M89.759 203.199 C89.759 204.799 85.347 204.799 85.347 206.399" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="89" data-target-favored="true" />
+      <path d="M85.347 206.399 V207.800 C85.347 210.800 86.450 210.800 86.450 212.000" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="89" data-to="127" />
     </g>
-    <g data-position="252" data-target-weight="0.373248" data-reference-weight="0.320235">
-      <path d="M101.800 159.000 h11.400" stroke="#e7e4ec" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M101.800 159.000 h4.255" stroke="#297c87" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M101.800 163.700 h11.400" stroke="#e7e4ec" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M101.800 163.700 h3.651" stroke="#858095" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <g data-position="252">
+      <path d="M102.550 155.400 Q102.550 156.700 105.859 158.000" fill="none" stroke="#C6BACF" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" data-from="0" data-to="0" />
+      <path d="M105.859 158.000 V162.554" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="0" data-to="3" />
+      <path d="M105.859 162.554 C105.859 164.154 103.653 164.154 103.653 165.754" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="3" data-target-favored="true" />
+      <path d="M103.653 165.754 C103.653 166.725 101.447 166.725 101.447 167.697" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="4" data-target-favored="false" />
+      <path d="M101.447 167.807 C101.447 169.407 105.859 169.407 105.859 171.007" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="6" data-target-favored="false" />
+      <path d="M105.859 171.007 C105.859 172.385 103.653 172.385 103.653 173.763" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="8" data-target-favored="true" />
+      <path d="M103.653 173.763 C103.653 174.374 99.241 174.374 99.241 174.985" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="9" data-target-favored="true" />
+      <path d="M99.241 174.985 C99.241 176.087 101.447 176.087 101.447 177.188" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="11" data-target-favored="false" />
+      <path d="M101.447 177.188 C101.447 178.160 99.241 178.160 99.241 179.131" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="13" data-target-favored="true" />
+      <path d="M99.241 179.131 V181.351" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="13" data-to="20" />
+      <path d="M99.241 181.351 C99.241 182.951 105.859 182.951 105.859 184.551" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="20" data-target-favored="false" />
+      <path d="M105.859 184.551 C105.859 185.185 101.447 185.185 101.447 185.820" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="22" data-target-favored="true" />
+      <path d="M101.447 185.820 V191.765" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="22" data-to="42" />
+      <path d="M101.447 191.765 C101.447 193.365 103.653 193.365 103.653 194.965" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="42" data-target-favored="true" />
+      <path d="M103.653 194.965 V207.800 C103.653 210.800 102.550 210.800 102.550 212.000" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="42" data-to="127" />
     </g>
-    <g data-position="253" data-target-weight="0.255012" data-reference-weight="0.239037">
-      <path d="M116.800 159.000 h11.400" stroke="#e7e4ec" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M116.800 159.000 h2.907" stroke="#297c87" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M116.800 163.700 h11.400" stroke="#e7e4ec" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M116.800 163.700 h2.725" stroke="#858095" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <g data-position="253">
+      <path d="M118.650 155.400 Q118.650 156.700 117.547 158.000" fill="none" stroke="#C6BACF" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" data-from="0" data-to="0" />
+      <path d="M117.547 158.000 C117.547 159.504 119.753 159.504 119.753 161.008" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="1" data-target-favored="true" />
+      <path d="M119.753 161.008 V166.235" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="1" data-to="5" />
+      <path d="M119.753 166.235 C119.753 167.835 121.959 167.835 121.959 169.435" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="5" data-target-favored="false" />
+      <path d="M121.959 169.435 C121.959 170.939 117.547 170.939 117.547 172.442" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="7" data-target-favored="false" />
+      <path d="M117.547 172.442 V173.988" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="7" data-to="11" />
+      <path d="M117.547 173.988 C117.547 175.588 119.753 175.588 119.753 177.188" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="11" data-target-favored="true" />
+      <path d="M119.753 177.188 C119.753 178.160 117.547 178.160 117.547 179.131" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="13" data-target-favored="false" />
+      <path d="M117.547 179.131 C117.547 179.577 115.341 179.577 115.341 180.023" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="14" data-target-favored="true" />
+      <path d="M115.341 180.023 C115.341 180.849 121.959 180.849 121.959 181.674" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="16" data-target-favored="false" />
+      <path d="M121.959 181.674 V183.220" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="16" data-to="23" />
+      <path d="M121.959 183.220 C121.959 184.820 119.753 184.820 119.753 186.420" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="23" data-target-favored="true" />
+      <path d="M119.753 186.420 C119.753 186.989 121.959 186.989 121.959 187.558" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="25" data-target-favored="false" />
+      <path d="M121.959 187.558 V189.511" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="25" data-to="36" />
+      <path d="M121.959 189.511 C121.959 191.111 115.341 191.111 115.341 192.711" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="36" data-target-favored="true" />
+      <path d="M115.341 192.711 V202.111" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="36" data-to="83" />
+      <path d="M115.341 202.111 C115.341 203.711 121.959 203.711 121.959 205.311" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="83" data-target-favored="false" />
+      <path d="M121.959 205.311 V207.800 C121.959 210.800 118.650 210.800 118.650 212.000" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="83" data-to="127" />
     </g>
-    <g data-position="254" data-target-weight="0.471154" data-reference-weight="0.280824">
-      <path d="M131.800 159.000 h11.400" stroke="#e7e4ec" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M131.800 159.000 h5.371" stroke="#297c87" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M131.800 163.700 h11.400" stroke="#e7e4ec" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M131.800 163.700 h3.201" stroke="#858095" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <g data-position="254">
+      <path d="M134.750 155.400 Q134.750 156.700 135.853 158.000" fill="none" stroke="#C6BACF" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" data-from="0" data-to="0" />
+      <path d="M135.853 158.000 V164.497" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="0" data-to="4" />
+      <path d="M135.853 164.497 C135.853 166.097 133.647 166.097 133.647 167.697" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="4" data-target-favored="false" />
+      <path d="M133.647 167.697 C133.647 168.566 135.853 168.566 135.853 169.435" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="5" data-target-favored="true" />
+      <path d="M135.853 169.435 C135.853 170.221 133.647 170.221 133.647 171.007" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="6" data-target-favored="false" />
+      <path d="M133.647 171.007 C133.647 171.725 131.441 171.725 131.441 172.442" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="7" data-target-favored="true" />
+      <path d="M131.441 172.442 C131.441 173.714 135.853 173.714 135.853 174.985" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="9" data-target-favored="true" />
+      <path d="M135.853 174.988 C135.853 176.588 131.441 176.588 131.441 178.188" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="12" data-target-favored="true" />
+      <path d="M131.441 178.188 C131.441 179.529 135.853 179.529 135.853 180.869" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="15" data-target-favored="true" />
+      <path d="M135.853 180.869 C135.853 181.656 133.647 181.656 133.647 182.442" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="17" data-target-favored="false" />
+      <path d="M133.647 182.442 C133.647 182.808 138.059 182.808 138.059 183.175" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="18" data-target-favored="false" />
+      <path d="M138.059 183.175 C138.059 183.526 133.647 183.526 133.647 183.877" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="19" data-target-favored="false" />
+      <path d="M133.647 183.877 C133.647 184.849 138.059 184.849 138.059 185.820" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="22" data-target-favored="false" />
+      <path d="M138.059 185.820 V191.765" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="22" data-to="42" />
+      <path d="M138.059 191.765 C138.059 193.365 131.441 193.365 131.441 194.965" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="42" data-target-favored="false" />
+      <path d="M131.441 194.965 V207.800 C131.441 210.800 134.750 210.800 134.750 212.000" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="42" data-to="127" />
     </g>
-    <g data-position="255" data-target-weight="0.693027" data-reference-weight="0.323058">
-      <path d="M146.800 159.000 h11.400" stroke="#e7e4ec" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M146.800 159.000 h7.901" stroke="#297c87" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M146.800 163.700 h11.400" stroke="#e7e4ec" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M146.800 163.700 h3.683" stroke="#858095" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <g data-position="255">
+      <path d="M150.850 155.400 Q150.850 156.700 149.747 158.000" fill="none" stroke="#C6BACF" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" data-from="0" data-to="0" />
+      <path d="M149.747 158.000 C149.747 159.504 151.953 159.504 151.953 161.008" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="1" data-target-favored="true" />
+      <path d="M151.953 161.008 C151.953 162.279 149.747 162.279 149.747 163.551" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="2" data-target-favored="false" />
+      <path d="M149.747 163.551 C149.747 164.652 147.541 164.652 147.541 165.754" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="3" data-target-favored="true" />
+      <path d="M147.541 165.754 V167.807" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="3" data-to="6" />
+      <path d="M147.541 167.807 C147.541 169.407 151.953 169.407 151.953 171.007" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="6" data-target-favored="true" />
+      <path d="M151.953 171.007 C151.953 172.385 154.159 172.385 154.159 173.763" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="8" data-target-favored="false" />
+      <path d="M154.159 173.763 C154.159 174.943 149.747 174.943 149.747 176.124" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="10" data-target-favored="false" />
+      <path d="M149.747 176.124 C149.747 177.156 154.159 177.156 154.159 178.188" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="12" data-target-favored="false" />
+      <path d="M154.159 178.188 C154.159 179.529 151.953 179.529 151.953 180.869" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="15" data-target-favored="true" />
+      <path d="M151.953 180.869 V182.620" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="15" data-to="22" />
+      <path d="M151.953 182.620 C151.953 184.220 149.747 184.220 149.747 185.820" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="22" data-target-favored="false" />
+      <path d="M149.747 185.820 C149.747 187.222 151.953 187.222 151.953 188.623" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="27" data-target-favored="false" />
+      <path d="M151.953 188.623 V195.234" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="27" data-to="53" />
+      <path d="M151.953 195.234 C151.953 196.834 147.541 196.834 147.541 198.434" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="53" data-target-favored="true" />
+      <path d="M147.541 198.434 V207.800 C147.541 210.800 150.850 210.800 150.850 212.000" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="53" data-to="127" />
     </g>
-    <g data-position="256" data-target-weight="0.058541" data-reference-weight="0.051215">
-      <path d="M161.800 159.000 h11.400" stroke="#e7e4ec" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M161.800 159.000 h0.667" stroke="#297c87" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M161.800 163.700 h11.400" stroke="#e7e4ec" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M161.800 163.700 h0.584" stroke="#858095" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <g data-position="256">
+      <path d="M166.950 155.400 Q166.950 156.700 170.259 158.000" fill="none" stroke="#C6BACF" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" data-from="0" data-to="0" />
+      <path d="M170.259 158.000 V160.351" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="0" data-to="2" />
+      <path d="M170.259 160.351 C170.259 161.951 165.847 161.951 165.847 163.551" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="2" data-target-favored="false" />
+      <path d="M165.847 163.551 V164.497" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="2" data-to="4" />
+      <path d="M165.847 164.497 C165.847 166.097 170.259 166.097 170.259 167.697" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="4" data-target-favored="false" />
+      <path d="M170.259 167.697 V170.563" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="4" data-to="8" />
+      <path d="M170.259 170.563 C170.259 172.163 168.053 172.163 168.053 173.763" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="8" data-target-favored="true" />
+      <path d="M168.053 173.763 C168.053 174.374 165.847 174.374 165.847 174.985" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="9" data-target-favored="false" />
+      <path d="M165.847 174.985 C165.847 175.554 168.053 175.554 168.053 176.124" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="10" data-target-favored="true" />
+      <path d="M168.053 176.124 C168.053 176.656 163.641 176.656 163.641 177.188" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="11" data-target-favored="true" />
+      <path d="M163.641 177.188 V179.242" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="11" data-to="17" />
+      <path d="M163.641 179.242 C163.641 180.842 170.259 180.842 170.259 182.442" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="17" data-target-favored="false" />
+      <path d="M170.259 182.442 V187.818" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="17" data-to="32" />
+      <path d="M170.259 187.818 C170.259 189.418 168.053 189.418 168.053 191.018" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="32" data-target-favored="false" />
+      <path d="M168.053 191.018 V207.800 C168.053 210.800 166.950 210.800 166.950 212.000" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="32" data-to="127" />
     </g>
-    <g data-position="257" data-target-weight="0.08425" data-reference-weight="0.084248">
-      <path d="M176.800 159.000 h11.400" stroke="#e7e4ec" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M176.800 159.000 h0.960" stroke="#297c87" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M176.800 163.700 h11.400" stroke="#e7e4ec" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M176.800 163.700 h0.960" stroke="#858095" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <g data-position="257">
+      <path d="M183.050 155.400 Q183.050 156.700 181.947 158.000" fill="none" stroke="#C6BACF" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" data-from="0" data-to="0" />
+      <path d="M181.947 158.000 V164.497" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="0" data-to="4" />
+      <path d="M181.947 164.497 C181.947 166.097 184.153 166.097 184.153 167.697" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="4" data-target-favored="true" />
+      <path d="M184.153 167.697 C184.153 168.566 181.947 168.566 181.947 169.435" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="5" data-target-favored="false" />
+      <path d="M181.947 169.435 C181.947 170.221 184.153 170.221 184.153 171.007" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="6" data-target-favored="true" />
+      <path d="M184.153 171.007 V171.785" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="6" data-to="9" />
+      <path d="M184.153 171.785 C184.153 173.385 181.947 173.385 181.947 174.985" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="9" data-target-favored="false" />
+      <path d="M181.947 174.988 C181.947 176.588 179.741 176.588 179.741 178.188" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="12" data-target-favored="true" />
+      <path d="M179.741 178.188 C179.741 179.529 184.153 179.529 184.153 180.869" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="15" data-target-favored="true" />
+      <path d="M184.153 180.869 C184.153 181.272 181.947 181.272 181.947 181.674" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="16" data-target-favored="false" />
+      <path d="M181.947 181.674 V181.998" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="16" data-to="21" />
+      <path d="M181.947 181.998 C181.947 183.598 186.359 183.598 186.359 185.198" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="21" data-target-favored="false" />
+      <path d="M186.359 185.198 V187.366" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="21" data-to="31" />
+      <path d="M186.359 187.366 C186.359 188.966 179.741 188.966 179.741 190.566" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="31" data-target-favored="true" />
+      <path d="M179.741 190.566 V207.800 C179.741 210.800 183.050 210.800 183.050 212.000" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="31" data-to="127" />
     </g>
-    <g data-position="258" data-target-weight="0.044049" data-reference-weight="0.037803">
-      <path d="M191.800 159.000 h11.400" stroke="#e7e4ec" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M191.800 159.000 h0.502" stroke="#297c87" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M191.800 163.700 h11.400" stroke="#e7e4ec" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M191.800 163.700 h0.431" stroke="#858095" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <g data-position="258">
+      <path d="M199.150 155.400 Q199.150 156.700 202.459 158.000" fill="none" stroke="#C6BACF" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" data-from="0" data-to="0" />
+      <path d="M202.459 158.000 C202.459 159.504 200.253 159.504 200.253 161.008" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="1" data-target-favored="true" />
+      <path d="M200.253 161.008 V170.563" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="1" data-to="8" />
+      <path d="M200.253 170.563 C200.253 172.163 202.459 172.163 202.459 173.763" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="8" data-target-favored="false" />
+      <path d="M202.459 173.763 C202.459 174.374 200.253 174.374 200.253 174.985" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="9" data-target-favored="true" />
+      <path d="M200.253 174.985 C200.253 175.554 198.047 175.554 198.047 176.124" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="10" data-target-favored="false" />
+      <path d="M198.047 176.124 V181.351" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="10" data-to="20" />
+      <path d="M198.047 181.351 C198.047 182.951 202.459 182.951 202.459 184.551" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="20" data-target-favored="false" />
+      <path d="M202.459 184.551 C202.459 185.185 195.841 185.185 195.841 185.820" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="22" data-target-favored="false" />
+      <path d="M195.841 185.820 V190.676" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="22" data-to="39" />
+      <path d="M195.841 190.676 C195.841 192.276 200.253 192.276 200.253 193.876" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="39" data-target-favored="false" />
+      <path d="M200.253 193.876 V195.793" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="39" data-to="55" />
+      <path d="M200.253 195.793 C200.253 197.393 202.459 197.393 202.459 198.993" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="55" data-target-favored="false" />
+      <path d="M202.459 198.993 V207.800 C202.459 210.800 199.150 210.800 199.150 212.000" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="55" data-to="127" />
     </g>
-    <g data-position="259" data-target-weight="0.078837" data-reference-weight="0.052167">
-      <path d="M206.800 159.000 h11.400" stroke="#e7e4ec" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M206.800 159.000 h0.899" stroke="#297c87" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M206.800 163.700 h11.400" stroke="#e7e4ec" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M206.800 163.700 h0.595" stroke="#858095" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <g data-position="259">
+      <path d="M215.250 155.400 Q215.250 156.700 211.941 158.000" fill="none" stroke="#C6BACF" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" data-from="0" data-to="0" />
+      <path d="M211.941 158.000 C211.941 159.504 218.559 159.504 218.559 161.008" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="1" data-target-favored="false" />
+      <path d="M218.559 161.008 C218.559 162.279 211.941 162.279 211.941 163.551" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="2" data-target-favored="true" />
+      <path d="M211.941 163.551 V170.563" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="2" data-to="8" />
+      <path d="M211.941 170.563 C211.941 172.163 216.353 172.163 216.353 173.763" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="8" data-target-favored="true" />
+      <path d="M216.353 173.763 C216.353 174.374 214.147 174.374 214.147 174.985" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="9" data-target-favored="false" />
+      <path d="M214.147 174.988 C214.147 176.588 211.941 176.588 211.941 178.188" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="12" data-target-favored="true" />
+      <path d="M211.941 178.188 C211.941 178.660 218.559 178.660 218.559 179.131" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="13" data-target-favored="false" />
+      <path d="M218.559 179.131 C218.559 179.577 211.941 179.577 211.941 180.023" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="14" data-target-favored="true" />
+      <path d="M211.941 180.023 C211.941 180.446 218.559 180.446 218.559 180.869" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="15" data-target-favored="false" />
+      <path d="M218.559 180.869 C218.559 181.656 211.941 181.656 211.941 182.442" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="17" data-target-favored="true" />
+      <path d="M211.941 182.442 V207.800 C211.941 210.800 215.250 210.800 215.250 212.000" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="17" data-to="127" />
     </g>
-    <g data-position="260" data-target-weight="0.264576" data-reference-weight="0.182948">
-      <path d="M221.800 159.000 h11.400" stroke="#e7e4ec" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M221.800 159.000 h3.016" stroke="#297c87" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M221.800 163.700 h11.400" stroke="#e7e4ec" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M221.800 163.700 h2.086" stroke="#858095" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <g data-position="260">
+      <path d="M231.350 155.400 Q231.350 156.700 228.041 158.000" fill="none" stroke="#C6BACF" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" data-from="0" data-to="0" />
+      <path d="M228.041 158.000 C228.041 159.504 230.247 159.504 230.247 161.008" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="1" data-target-favored="false" />
+      <path d="M230.247 161.008 V169.242" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="1" data-to="7" />
+      <path d="M230.247 169.242 C230.247 170.842 234.659 170.842 234.659 172.442" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="7" data-target-favored="false" />
+      <path d="M234.659 172.442 C234.659 173.103 230.247 173.103 230.247 173.763" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="8" data-target-favored="false" />
+      <path d="M230.247 173.763 V177.669" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="8" data-to="15" />
+      <path d="M230.247 177.669 C230.247 179.269 232.453 179.269 232.453 180.869" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="15" data-target-favored="true" />
+      <path d="M232.453 180.869 V183.799" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="15" data-to="24" />
+      <path d="M232.453 183.799 C232.453 185.399 228.041 185.399 228.041 186.999" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="24" data-target-favored="false" />
+      <path d="M228.041 186.999 V188.258" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="24" data-to="33" />
+      <path d="M228.041 188.258 C228.041 189.858 234.659 189.858 234.659 191.458" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="33" data-target-favored="false" />
+      <path d="M234.659 191.458 C234.659 191.672 230.247 191.672 230.247 191.886" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="34" data-target-favored="false" />
+      <path d="M230.247 191.886 V194.055" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="34" data-to="49" />
+      <path d="M230.247 194.055 C230.247 195.655 234.659 195.655 234.659 197.255" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="49" data-target-favored="true" />
+      <path d="M234.659 197.255 V207.800 C234.659 210.800 231.350 210.800 231.350 212.000" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="49" data-to="127" />
     </g>
-    <g data-position="261" data-target-weight="0.12475" data-reference-weight="0.105565">
-      <path d="M236.800 159.000 h11.400" stroke="#e7e4ec" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M236.800 159.000 h1.422" stroke="#297c87" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M236.800 163.700 h11.400" stroke="#e7e4ec" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M236.800 163.700 h1.203" stroke="#858095" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <g data-position="261">
+      <path d="M247.450 155.400 Q247.450 156.700 250.759 158.000" fill="none" stroke="#C6BACF" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" data-from="0" data-to="0" />
+      <path d="M250.759 158.000 C250.759 159.504 248.553 159.504 248.553 161.008" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="1" data-target-favored="true" />
+      <path d="M248.553 161.008 C248.553 162.279 250.759 162.279 250.759 163.551" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="2" data-target-favored="false" />
+      <path d="M250.759 163.551 C250.759 164.652 244.141 164.652 244.141 165.754" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="3" data-target-favored="true" />
+      <path d="M244.141 165.754 C244.141 166.725 250.759 166.725 250.759 167.697" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="4" data-target-favored="false" />
+      <path d="M250.759 167.697 C250.759 168.566 246.347 168.566 246.347 169.435" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="5" data-target-favored="false" />
+      <path d="M246.347 169.435 C246.347 170.221 250.759 170.221 250.759 171.007" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="6" data-target-favored="false" />
+      <path d="M250.759 171.007 C250.759 172.385 244.141 172.385 244.141 173.763" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="8" data-target-favored="true" />
+      <path d="M244.141 173.763 V174.988" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="8" data-to="12" />
+      <path d="M244.141 174.988 C244.141 176.588 246.347 176.588 246.347 178.188" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="12" data-target-favored="false" />
+      <path d="M246.347 178.188 C246.347 178.660 248.553 178.660 248.553 179.131" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="13" data-target-favored="true" />
+      <path d="M248.553 179.131 V181.351" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="13" data-to="20" />
+      <path d="M248.553 181.351 C248.553 182.951 246.347 182.951 246.347 184.551" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="20" data-target-favored="false" />
+      <path d="M246.347 184.551 C246.347 185.775 250.759 185.775 250.759 186.999" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="24" data-target-favored="false" />
+      <path d="M250.759 186.999 C250.759 188.550 248.553 188.550 248.553 190.101" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="30" data-target-favored="true" />
+      <path d="M248.553 190.101 V207.800 C248.553 210.800 247.450 210.800 247.450 212.000" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="30" data-to="127" />
     </g>
-    <g data-position="262" data-target-weight="0.380941" data-reference-weight="0.280432">
-      <path d="M251.800 159.000 h11.400" stroke="#e7e4ec" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M251.800 159.000 h4.343" stroke="#297c87" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M251.800 163.700 h11.400" stroke="#e7e4ec" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M251.800 163.700 h3.197" stroke="#858095" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <g data-position="262">
+      <path d="M263.550 155.400 Q263.550 156.700 262.447 158.000" fill="none" stroke="#C6BACF" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" data-from="0" data-to="0" />
+      <path d="M262.447 158.000 V160.351" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="0" data-to="2" />
+      <path d="M262.447 160.351 C262.447 161.951 260.241 161.951 260.241 163.551" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="2" data-target-favored="true" />
+      <path d="M260.241 163.551 C260.241 164.652 264.653 164.652 264.653 165.754" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="3" data-target-favored="true" />
+      <path d="M264.653 165.754 C264.653 166.725 262.447 166.725 262.447 167.697" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="4" data-target-favored="false" />
+      <path d="M262.447 167.807 C262.447 169.407 260.241 169.407 260.241 171.007" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="6" data-target-favored="true" />
+      <path d="M260.241 171.007 C260.241 172.385 264.653 172.385 264.653 173.763" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="8" data-target-favored="true" />
+      <path d="M264.653 173.763 C264.653 174.374 260.241 174.374 260.241 174.985" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="9" data-target-favored="true" />
+      <path d="M260.241 174.985 C260.241 175.554 266.859 175.554 266.859 176.124" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="10" data-target-favored="false" />
+      <path d="M266.859 176.124 C266.859 177.627 262.447 177.627 262.447 179.131" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="13" data-target-favored="false" />
+      <path d="M262.447 179.131 C262.447 180.000 266.859 180.000 266.859 180.869" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="15" data-target-favored="false" />
+      <path d="M266.859 180.869 C266.859 182.373 260.241 182.373 260.241 183.877" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="19" data-target-favored="true" />
+      <path d="M260.241 183.877 C260.241 185.438 266.859 185.438 266.859 186.999" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="24" data-target-favored="false" />
+      <path d="M266.859 186.999 C266.859 187.811 264.653 187.811 264.653 188.623" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="27" data-target-favored="true" />
+      <path d="M264.653 188.623 V190.676" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="27" data-to="39" />
+      <path d="M264.653 190.676 C264.653 192.276 260.241 192.276 260.241 193.876" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="39" data-target-favored="false" />
+      <path d="M260.241 193.876 C260.241 194.764 266.859 194.764 266.859 195.652" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="44" data-target-favored="false" />
+      <path d="M266.859 195.652 V207.800 C266.859 210.800 263.550 210.800 263.550 212.000" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="44" data-to="127" />
     </g>
-    <g data-position="263" data-target-weight="0.128581" data-reference-weight="0.116529">
-      <path d="M266.800 159.000 h11.400" stroke="#e7e4ec" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M266.800 159.000 h1.466" stroke="#297c87" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M266.800 163.700 h11.400" stroke="#e7e4ec" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M266.800 163.700 h1.328" stroke="#858095" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <g data-position="263">
+      <path d="M279.650 155.400 Q279.650 156.700 280.753 158.000" fill="none" stroke="#C6BACF" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" data-from="0" data-to="0" />
+      <path d="M280.753 158.000 C280.753 159.504 276.341 159.504 276.341 161.008" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="1" data-target-favored="true" />
+      <path d="M276.341 161.008 V164.497" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="1" data-to="4" />
+      <path d="M276.341 164.497 C276.341 166.097 278.547 166.097 278.547 167.697" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="4" data-target-favored="false" />
+      <path d="M278.547 167.697 C278.547 168.566 282.959 168.566 282.959 169.435" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="5" data-target-favored="false" />
+      <path d="M282.959 169.435 C282.959 170.221 278.547 170.221 278.547 171.007" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="6" data-target-favored="false" />
+      <path d="M278.547 171.007 C278.547 172.385 280.753 172.385 280.753 173.763" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="8" data-target-favored="true" />
+      <path d="M280.753 173.763 V174.988" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="8" data-to="12" />
+      <path d="M280.753 174.988 C280.753 176.588 282.959 176.588 282.959 178.188" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="12" data-target-favored="false" />
+      <path d="M282.959 178.188 V179.242" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="12" data-to="17" />
+      <path d="M282.959 179.242 C282.959 180.842 276.341 180.842 276.341 182.442" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="17" data-target-favored="true" />
+      <path d="M276.341 182.442 V189.511" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="17" data-to="36" />
+      <path d="M276.341 189.511 C276.341 191.111 282.959 191.111 282.959 192.711" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="36" data-target-favored="false" />
+      <path d="M282.959 192.785 C282.959 194.385 278.547 194.385 278.547 195.985" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="45" data-target-favored="true" />
+      <path d="M278.547 195.985 V207.800 C278.547 210.800 279.650 210.800 279.650 212.000" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="45" data-to="127" />
     </g>
-    <g data-position="264" data-target-weight="0.168664" data-reference-weight="0.271437">
-      <path d="M281.800 159.000 h11.400" stroke="#e7e4ec" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M281.800 159.000 h1.923" stroke="#297c87" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M281.800 163.700 h11.400" stroke="#e7e4ec" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      <path d="M281.800 163.700 h3.094" stroke="#858095" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <g data-position="264">
+      <path d="M295.750 155.400 Q295.750 156.700 292.441 158.000" fill="none" stroke="#C6BACF" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" data-from="0" data-to="0" />
+      <path d="M292.441 158.000 C292.441 159.504 296.853 159.504 296.853 161.008" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="1" data-target-favored="true" />
+      <path d="M296.853 161.008 C296.853 162.279 294.647 162.279 294.647 163.551" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="2" data-target-favored="false" />
+      <path d="M294.647 163.551 C294.647 164.652 296.853 164.652 296.853 165.754" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="3" data-target-favored="true" />
+      <path d="M296.853 165.754 C296.853 166.725 292.441 166.725 292.441 167.697" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="4" data-target-favored="true" />
+      <path d="M292.441 167.697 C292.441 168.566 296.853 168.566 296.853 169.435" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="5" data-target-favored="true" />
+      <path d="M296.853 169.435 C296.853 170.939 299.059 170.939 299.059 172.442" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="7" data-target-favored="false" />
+      <path d="M299.059 172.442 C299.059 173.714 292.441 173.714 292.441 174.985" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="9" data-target-favored="true" />
+      <path d="M292.441 174.985 C292.441 175.554 294.647 175.554 294.647 176.124" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="10" data-target-favored="false" />
+      <path d="M294.647 176.124 C294.647 177.156 296.853 177.156 296.853 178.188" fill="none" stroke="#25808A" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="12" data-target-favored="true" />
+      <path d="M296.853 178.188 V187.818" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="12" data-to="32" />
+      <path d="M296.853 187.818 C296.853 189.418 292.441 189.418 292.441 191.018" fill="none" stroke="#AB9FB9" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" data-event="32" data-target-favored="false" />
+      <path d="M292.441 191.018 V207.800 C292.441 210.800 295.750 210.800 295.750 212.000" fill="none" stroke="#E4DFEB" stroke-width="0.86" stroke-linecap="round" stroke-linejoin="round" data-from="32" data-to="127" />
     </g>
+    <path d="M28.007 159.000 V210.000 m-2.3 -4 2.3 4 2.3 -4" fill="none" stroke="#B1AABB" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M118.00 263.70 h7" fill="none" stroke="#25808A" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="130.000" y="267.000" font-size="11" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="start" fill="#746E7E">Target-favored change</text>
   </g>
   <g data-part="output">
-    <text x="175" y="252" font-size="19" font-weight="600" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#534860">De novo regulatory DNA</text>
-    <text x="32.5" y="226" font-size="13.65" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#80788c" data-position="247">T</text>
-    <text x="47.5" y="226" font-size="13.65" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#80788c" data-position="248">T</text>
-    <text x="62.5" y="226" font-size="13.65" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#534860" data-position="249">T</text>
-    <text x="77.5" y="226" font-size="13.65" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#534860" data-position="250">G</text>
-    <text x="92.5" y="226" font-size="13.65" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#534860" data-position="251">C</text>
-    <text x="107.5" y="226" font-size="13.65" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#534860" data-position="252">G</text>
-    <text x="122.5" y="226" font-size="13.65" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#534860" data-position="253">T</text>
-    <text x="137.5" y="226" font-size="13.65" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#534860" data-position="254">A</text>
-    <text x="152.5" y="226" font-size="13.65" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#534860" data-position="255">A</text>
-    <text x="167.5" y="226" font-size="13.65" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#534860" data-position="256">G</text>
-    <text x="182.5" y="226" font-size="13.65" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#534860" data-position="257">A</text>
-    <text x="197.5" y="226" font-size="13.65" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#534860" data-position="258">T</text>
-    <text x="212.5" y="226" font-size="13.65" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#534860" data-position="259">A</text>
-    <text x="227.5" y="226" font-size="13.65" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#534860" data-position="260">T</text>
-    <text x="242.5" y="226" font-size="13.65" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#534860" data-position="261">G</text>
-    <text x="257.5" y="226" font-size="13.65" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#534860" data-position="262">T</text>
-    <text x="272.5" y="226" font-size="13.65" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#534860" data-position="263">C</text>
-    <text x="287.5" y="226" font-size="13.65" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#534860" data-position="264">A</text>
-    <text x="302.5" y="226" font-size="13.65" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#80788c" data-position="265">C</text>
-    <text x="317.5" y="226" font-size="13.65" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#80788c" data-position="266">A</text>
-    <text x="19.0" y="226" font-size="10.101" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#9b94a7">…</text>
-    <text x="331.0" y="226" font-size="10.101" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#9b94a7">…</text>
-    <circle cx="175" cy="176.12" r="1.05" fill="#b7acc4" />
-    <circle cx="175" cy="185.4" r="1.05" fill="#b7acc4" />
-    <circle cx="175" cy="194.67" r="1.05" fill="#b7acc4" />
-    <path d="M172.20 203.85 l 2.8 2.5 2.8 -2.5" stroke="#b0a5bf" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <text x="175.000" y="251.000" font-size="18.5" font-weight="600" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#463E54">De novo regulatory DNA</text>
+    <text x="54.250" y="230.000" font-size="15.1" font-weight="600" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#655385" data-position="249">T</text>
+    <text x="70.350" y="230.000" font-size="15.1" font-weight="600" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#655385" data-position="250">G</text>
+    <text x="86.450" y="230.000" font-size="15.1" font-weight="600" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#655385" data-position="251">C</text>
+    <text x="102.550" y="230.000" font-size="15.1" font-weight="600" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#655385" data-position="252">G</text>
+    <text x="118.650" y="230.000" font-size="15.1" font-weight="600" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#655385" data-position="253">T</text>
+    <text x="134.750" y="230.000" font-size="15.1" font-weight="600" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#655385" data-position="254">A</text>
+    <text x="150.850" y="230.000" font-size="15.1" font-weight="600" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#655385" data-position="255">A</text>
+    <text x="166.950" y="230.000" font-size="15.1" font-weight="600" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#655385" data-position="256">G</text>
+    <text x="183.050" y="230.000" font-size="15.1" font-weight="600" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#655385" data-position="257">A</text>
+    <text x="199.150" y="230.000" font-size="15.1" font-weight="600" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#655385" data-position="258">T</text>
+    <text x="215.250" y="230.000" font-size="15.1" font-weight="600" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#655385" data-position="259">A</text>
+    <text x="231.350" y="230.000" font-size="15.1" font-weight="600" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#655385" data-position="260">T</text>
+    <text x="247.450" y="230.000" font-size="15.1" font-weight="600" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#655385" data-position="261">G</text>
+    <text x="263.550" y="230.000" font-size="15.1" font-weight="600" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#655385" data-position="262">T</text>
+    <text x="279.650" y="230.000" font-size="15.1" font-weight="600" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#655385" data-position="263">C</text>
+    <text x="295.750" y="230.000" font-size="15.1" font-weight="600" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#655385" data-position="264">A</text>
+    <text x="39.277" y="230.000" font-size="11.023" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#A59CAC">…</text>
+    <text x="310.723" y="230.000" font-size="11.023" font-weight="400" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#A59CAC">…</text>
   </g>
 </svg>

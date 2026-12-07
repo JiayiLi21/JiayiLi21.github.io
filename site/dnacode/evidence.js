@@ -84,3 +84,21 @@
     render(0);stop();
   }
 })();
+
+(() => {
+  const host=document.querySelector('[data-matrix-read]');
+  if (!host) return;
+  const bases='ACGT', strand='ACGATA';
+  host.innerHTML='<div class="matrix-buttons" role="group" aria-label="Candidate base and position"></div><div class="matrix-pair" aria-live="polite"></div>';
+  const grid=host.firstChild, pair=host.lastChild;
+  function choose(btn,b,i){
+    for(const cell of grid.children)cell.setAttribute('aria-pressed',String(cell===btn));
+    const draw=a=>[...a].map((v,j)=>j===i?'<b>'+v+'</b>':v).join(' ');
+    pair.innerHTML='<span>Candidate</span><code>'+draw(strand.slice(0,i)+b+strand.slice(i+1))+'</code><span>Current</span><code>'+draw(strand)+'</code><small>'+(strand[i]===b?'Same strand · ratio 1':'Relative likelihood at the same noise level and cell condition')+'</small>';
+  }
+  for(const b of bases)for(let i=0;i<strand.length;i++){
+    const btn=document.createElement('button');btn.textContent=b;
+    btn.setAttribute('aria-label','Position '+(i+1)+', candidate '+b);btn.onclick=()=>choose(btn,b,i);grid.append(btn);
+  }
+  grid.children[19].click();
+})();

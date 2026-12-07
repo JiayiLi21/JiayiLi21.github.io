@@ -38,3 +38,15 @@ dnacode-sampling[data-phase=before] .rr-outcome .rr-site{background:white;outlin
 @media(max-width:490px){.rr-field{margin-top:.9rem}.rr-unit{font-size:.73rem;padding-left:0}.rr-coordinate{font-size:.71rem}.rr-transport{gap:.45rem .7rem}.rr-transport output{min-width:0;font-size:.72rem}.rr-caption p{font-size:.88rem;min-height:4.3em}.rr-step strong{font-size:.85rem}.rr-explain{font-size:.73rem}}
 @media print{.rr-transport{display:none}.rr-film{break-inside:avoid}}
 .rr-chart [data-base=A] .rr-value,.rr-chart [data-base=C] .rr-value{fill:#635b6b}
+
+/* Compare two readings before revealing the observed draw. */
+dnacode-sampling[data-rr-v2] .rr-transport{border-top:0;border-bottom:1px solid #ece8ef;margin:0 0 .7rem;padding:.45rem .55rem}
+dnacode-sampling[data-rr-v2] .rr-transport button{min-width:4.5rem}
+dnacode-sampling[data-rr-v2][data-scene] .rr-match{opacity:.2}
+dnacode-sampling[data-rr-v2][data-scene] .rr-ghost{opacity:.13}
+dnacode-sampling[data-rr-v2][data-scene] .rr-guided-end{opacity:var(--rr-guided-visibility,1)}
+dnacode-sampling[data-rr-v2] [data-base=A] .rr-reading-trail,dnacode-sampling[data-rr-v2] [data-base=C] .rr-reading-trail{opacity:.7}
+dnacode-sampling[data-rr-v2] .rr-reading-trail,dnacode-sampling[data-rr-v2] .rr-guide-trail{stroke-linecap:round}
+dnacode-sampling[data-rr-v2] .rr-caption p{min-height:2.1em}
+@media(max-width:490px){dnacode-sampling[data-rr-v2] .rr-caption p{min-height:3em}
+dnacode-sampling[data-rr-v2] .rr-transport{padding:.4rem 0;column-gap:.45rem}}

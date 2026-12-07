@@ -1,0 +1,60 @@
+dnacode-sampling {
+  display:block;
+  --sd-ink:#2e293d; --sd-muted:#686575; --sd-rule:#dfdce6;
+  --sd-spot:#70579f; --sd-field:#287e88; --sd-pale:#ede9f5;
+}
+dnacode-sampling[data-reading="panel"] { --sd-field:#77738a; }
+dnacode-sampling[data-reading="guided"] { --sd-field:#70579f; }
+dnacode-sampling .sd-figure { border-block:1px solid var(--sd-rule); color:var(--sd-ink); font:normal 14px/1.45 Arial,Helvetica,sans-serif; }
+dnacode-sampling .sd-top {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:15px 0;}
+dnacode-sampling .sd-context {display:flex; align-items:center; flex-wrap:wrap; gap:3px;}
+dnacode-sampling button {font:inherit; cursor:pointer; line-height:1.25; border:0; letter-spacing:normal; text-transform:none; background:none;}
+dnacode-sampling button:focus-visible {outline:2px solid var(--sd-spot); outline-offset:3px;}
+dnacode-sampling .sd-context button {padding:6px 11px; border-radius:4px; font-size:13px; font-weight:600; color:var(--sd-muted); transform:none;}
+dnacode-sampling .sd-context button[aria-pressed="true"] {color:var(--sd-field);background:#f1eff4; box-shadow:inset 0 -2px var(--sd-field);}
+dnacode-sampling .sd-context [data-mode="target"][aria-pressed="true"] {background:#edf5f4;}
+dnacode-sampling .sd-step {font-size:12px;color:var(--sd-muted); font-variant-numeric:tabular-nums;}
+dnacode-sampling .sd-views {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(20px,5vw,84px); align-items:center; padding:14px 0 24px;}
+dnacode-sampling .sd-views h4 {font:600 clamp(15px,1.6vw,19px)/1.3 Arial,Helvetica,sans-serif; letter-spacing:-.025em; margin:0 0 16px; color:var(--sd-ink);}
+dnacode-sampling .sd-strand {min-width:0;}
+dnacode-sampling .sd-letters, dnacode-sampling .sd-axis {display:grid;grid-template-columns:repeat(9,minmax(0,1fr));text-align:center;}
+dnacode-sampling .sd-letters span {display:flex; align-items:center; justify-content:center; height:1.65em; font:500 clamp(18px,2.8vw,30px)/1.65 ui-monospace,'SFMono-Regular',Consolas,monospace; color:#4c465e;}
+dnacode-sampling .sd-letters .sd-site {border:1.5px solid var(--sd-spot); border-radius:3px; background:var(--sd-pale);color:#503872; font-weight:650; }
+dnacode-sampling[data-phase="after"] .sd-letters .sd-site {background:var(--sd-spot);color:white; animation:sd-reveal .32s ease-out;}
+@keyframes sd-reveal {from{background:#eae3f4;color:var(--sd-spot)}}
+dnacode-sampling .sd-axis, dnacode-sampling .sd-range {font-size:10px; color:var(--sd-muted);font-variant-numeric:tabular-nums;}
+dnacode-sampling .sd-axis {padding-top:3px;}
+dnacode-sampling .sd-axis span:nth-child(2) {grid-column:5;color:var(--sd-spot);}
+dnacode-sampling .sd-axis span:last-child {grid-column:9;}
+dnacode-sampling .sd-locus {height:3px; position:relative; margin-top:22px; background:#e7e4eb;}
+dnacode-sampling .sd-locus span {position:absolute;left:21.135%;height:7px;top:-2px;width:1.76%;min-width:3px;background:var(--sd-spot);}
+dnacode-sampling .sd-range {display:flex;justify-content:space-between;padding-top:5px;}
+dnacode-sampling .sd-bars {display:flex;flex-direction:column;gap:5px;}
+dnacode-sampling .sd-bar {display:grid;grid-template-columns:12px minmax(0,1fr) 49px;align-items:center;gap:8px;}
+dnacode-sampling .sd-base, dnacode-sampling .sd-value {font:500 13px/1.25 ui-monospace,'SFMono-Regular',Consolas,monospace; color:var(--sd-muted);}
+dnacode-sampling .sd-value {text-align:right;}
+dnacode-sampling .sd-track {position:relative;display:block;height:8px;background:#f0eef3;}
+dnacode-sampling .sd-fill {display:block;position:absolute;height:100%;background:var(--sd-field);opacity:.76;transition:width .4s ease-out,background .3s;}
+dnacode-sampling .sd-bar:nth-child(3) .sd-fill {opacity:1;}
+dnacode-sampling .sd-bar:nth-child(3) .sd-base,dnacode-sampling .sd-bar:nth-child(3) .sd-value{color:var(--sd-field);font-weight:700;}
+dnacode-sampling .sd-tick {position:absolute;top:-2px;bottom:-2px;display:block;border-left:2px solid #287e88;box-shadow:-1px 0 white;}
+dnacode-sampling[data-reading="target"] .sd-tick {display:none;}
+dnacode-sampling .sd-key {display:flex;align-items:center;gap:16px;min-height:1.3em; margin-top:8px;font-size:11px;color:var(--sd-muted);}
+dnacode-sampling [data-key]::before {display:inline-block;content:"";height:6px;width:12px;background:var(--sd-field);margin-right:5px;}
+dnacode-sampling [data-reference] i {display:inline-block;height:8px;margin:0 5px 0 0;border-left:2px solid #287e88;}
+dnacode-sampling [hidden] {display:none!important;}
+dnacode-sampling .sd-bottom {display:flex;align-items:center; justify-content:space-between; gap:18px; border-top:1px solid #eeeaf1; padding:13px 0;}
+dnacode-sampling .sd-bottom p {margin:0; flex:1; color:#524b60;font:normal 13px/1.5 Arial,Helvetica,sans-serif;}
+dnacode-sampling .sd-draw {white-space:nowrap; color:#fff; background:#645180;border-radius:4px; font-weight:600; padding:9px 13px; font-size:13px;flex:0 0 auto;}
+dnacode-sampling .sd-draw:hover {background:#503e6f;}
+@media(max-width:650px){
+  dnacode-sampling .sd-views {grid-template-columns:1fr; gap:21px; padding-top:5px;}
+  dnacode-sampling .sd-views h4 {margin-bottom:8px;}
+  dnacode-sampling .sd-letters span {font-size:clamp(19px,5vw,25px);}
+  dnacode-sampling .sd-locus {margin-top:8px;}
+  dnacode-sampling .sd-bottom {align-items:flex-start;flex-direction:column;gap:10px;}
+  dnacode-sampling .sd-context button {padding:6px 8px;}
+}
+@media(prefers-reduced-motion:reduce){
+  dnacode-sampling .sd-fill, dnacode-sampling .sd-letters .sd-site {transition:none!important;animation:none!important;}
+}
